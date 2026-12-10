@@ -10736,7 +10736,7 @@ window.DICT = {
         ${relRow("同根", rel.r)}
         ${relRow("同前缀", rel.p)}
         ${relRow("同后缀", rel.s)}
-        ${w.note ? `<div class="note">${esc(w.note)}</div>` : ""}
+        ${w.note && !(w.parts || []).some((p) => p.k === "whole") ? `<div class="note">${esc(w.note)}</div>` : ""}
       </div>
     </article>`;
   }
