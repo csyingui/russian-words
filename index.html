@@ -27525,10 +27525,13 @@ window.DICT = {
   const state = { q: "", unit: "all", view: "dict", morph: null, depth: 0 };
   const prepositionExamples = { "к": "к ма́ме", "с": "с ма́мой", "в": "в о́фис" };
   const wordKeys = new Map(D.words.map((word, index) => [word, String(index)]));
-  let audioContext;
-  let playing;
-  let playRequest = 0;
-  const audioBuffers = new Map();
+  const player = document.createElement("audio");
+  player.hidden = true;
+  player.preload = "none";
+  player.crossOrigin = "anonymous";
+  document.body.append(player);
+  let playback = null;
+  let audioTimer;
   const $ = (s) => document.querySelector(s);
 
   const norm = (s) =>
@@ -27625,10 +27628,54 @@ window.DICT = {
     $("#return-word").focus({ preventScroll: true });
   }
 
-  async function playWord(button) {
-    const request = ++playRequest;
+  function stopWord() {
+    clearTimeout(audioTimer);
+    if (playback) playback.button.removeAttribute("aria-busy");
+    playback = null;
+    player.pause();
+  }
+
+  function watchClipEnd() {
+    clearTimeout(audioTimer);
+    if (!playback || player.paused || player.seeking || player.currentTime < playback.start - 0.015) return;
+    const remaining = (playback.end - player.currentTime) * 1000;
+    if (remaining <= 0) {
+      stopWord();
+    } else {
+      playback.button.removeAttribute("aria-busy");
+      audioTimer = setTimeout(watchClipEnd, remaining);
+    }
+  }
+
+  player.addEventListener("loadedmetadata", () => {
+    if (playback && Math.abs(player.currentTime - playback.start) > 0.015) {
+      player.currentTime = playback.start;
+    }
+  });
+  player.addEventListener("playing", watchClipEnd);
+  // Safari may emit seeked and timeupdate without another playing event.
+  player.addEventListener("seeked", watchClipEnd);
+  player.addEventListener("timeupdate", watchClipEnd);
+  player.addEventListener("ended", stopWord);
+  player.addEventListener("error", () => {
+    if (playback) showAudioError(playback);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && playback) stopWord();
+  });
+
+  function showAudioError(selection, error) {
+    if (playback !== selection) return;
+    stopWord();
+    $("#audio-status").textContent = error?.name === "NotAllowedError"
+      ? "浏览器拦截了发音。请在 Safari 或 Chrome 中打开词典，再点一次单词。"
+      : "发音加载失败，请检查网络后再点一次单词。";
+  }
+
+  function playWord(button) {
     const status = $("#audio-status");
     const item = window.WORD_AUDIO?.[Number(button.dataset.audio)];
+    stopWord();
     if (!item) {
       status.textContent = "发音资源未载入，请联网刷新后重试。";
       return;
@@ -27637,40 +27684,13 @@ window.DICT = {
     const example = prepositionExamples[button.dataset.lemma];
     status.textContent = example ? "发音示例：" + example : "";
     button.setAttribute("aria-busy", "true");
-    try {
-      if (playing) {
-        playing.stop();
-        playing = null;
-      }
-      const Context = window.AudioContext || window.webkitAudioContext;
-      audioContext ||= new Context();
-      await audioContext.resume();
-      if (!audioBuffers.has(pack)) {
-        const buffer = fetch("word-audio/" + pack + ".mp3").then((response) => {
-          if (!response.ok) throw new Error("Audio download failed");
-          return response.arrayBuffer();
-        }).then((bytes) => audioContext.decodeAudioData(bytes)).catch((error) => {
-          audioBuffers.delete(pack);
-          throw error;
-        });
-        audioBuffers.set(pack, buffer);
-      }
-      const buffer = await audioBuffers.get(pack);
-      if (request !== playRequest) return;
-      const source = audioContext.createBufferSource();
-      source.buffer = buffer;
-      source.connect(audioContext.destination);
-      source.start(0, offset, duration);
-      playing = source;
-      source.onended = () => {
-        if (playing === source) playing = null;
-        source.disconnect();
-      };
-    } catch {
-      if (request === playRequest) status.textContent = "发音暂时无法播放，请联网后再点一次。";
-    } finally {
-      button.removeAttribute("aria-busy");
-    }
+    // Leave the last part of the silent guard outside the playable fragment.
+    const selection = { button, start: offset, end: offset + duration - 0.05 };
+    playback = selection;
+    player.src = `word-audio/${pack}.mp3#t=${offset},${selection.end.toFixed(6)}`;
+    // The media play request must start during the click on mobile browsers.
+    if (navigator.audioSession) navigator.audioSession.type = "playback";
+    player.play().catch((error) => showAudioError(selection, error));
   }
 
   const CASE_LABELS = ["1 主格", "2 属格", "3 与格", "4 宾格", "5 工具格", "6 前置格"];

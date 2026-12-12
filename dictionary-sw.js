@@ -1,7 +1,9 @@
+importScripts("media-range.js");
+
 const scope = new URL(self.registration.scope);
 const cachePrefix = "russian-dictionary:" + scope.pathname + ":";
-const cacheName = cachePrefix + "f4ce65e692a54c5f";
-const paths = new Set(["index.html", "dictionary.webmanifest", "dictionary-192.png", "dictionary-512.png", "word-roots-license.txt", "word-audio/index-v2.js", "word-audio/ru-v2-01.mp3", "word-audio/ru-v2-02.mp3", "word-audio/ru-v2-03.mp3", "word-audio/ru-v2-04.mp3", "word-audio/ru-v2-05.mp3", "word-audio/ru-v2-06.mp3", "word-audio/ru-v2-07.mp3", "word-audio/ru-v2-08.mp3"]);
+const cacheName = cachePrefix + "04ab54fbd1363daf";
+const paths = new Set(["index.html", "dictionary.webmanifest", "dictionary-192.png", "dictionary-512.png", "word-roots-license.txt", "media-range.js", "word-audio/index-v2.js", "word-audio/ru-v2-01.mp3", "word-audio/ru-v2-02.mp3", "word-audio/ru-v2-03.mp3", "word-audio/ru-v2-04.mp3", "word-audio/ru-v2-05.mp3", "word-audio/ru-v2-06.mp3", "word-audio/ru-v2-07.mp3", "word-audio/ru-v2-08.mp3"]);
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
@@ -29,6 +31,7 @@ self.addEventListener("fetch", (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
     const cached = await cache.match(new URL(relative, scope));
+    if (cached && relative.endsWith(".mp3")) return mediaRangeResponse(event.request, cached);
     return cached || fetch(event.request);
   })());
 });
