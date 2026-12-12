@@ -193,6 +193,14 @@ body {
 }
 .stress-spelling { position: absolute; opacity: 0; font-size: 0; }
 .declension-source a { color: #ffb2d5; }
+body.studying .searchbar, body.studying .stats, body.studying .sub { display:none; }
+#study:not([hidden]) { max-width: 38rem; margin: 1rem auto; }
+.study-card { display:grid; align-content:center; gap:1rem; text-align:center; padding:clamp(1rem,5vw,3rem); min-height: min(64svh,32rem); border:1px solid var(--line); border-radius:1rem; background:var(--card); }
+.study-card p { margin:0; }
+.study-card .w { justify-self:center; font-size:clamp(1.55rem,7vw,3rem); max-width:100%; overflow-wrap:anywhere; }
+.study-actions { display:flex; gap:.7rem; justify-content:center; }
+.study-actions button { border:1px solid var(--line); border-radius:.7rem; padding:.8rem 1.3rem; color:var(--ink); background:var(--navy-2); cursor:pointer; font:inherit; }
+.study-actions button:last-child { background:var(--p); color:var(--navy); }
 </style>
 <meta name="theme-color" content="#100c11">
 <link rel="manifest" href="dictionary.webmanifest">
@@ -219,12 +227,14 @@ body {
   <nav class="wrap tabs">
     <button class="tab active" data-view="dict">词典</button>
     <button class="tab" data-view="morph">词素表</button>
+    <button class="tab" data-view="study">背单词</button>
     <button id="return-word" type="button" class="ghost" hidden>‹ 返回原词</button>
   </nav>
 </header>
 
 <main class="wrap">
   <div id="filters" class="filters"></div>
+  <section id="study" class="view" aria-label="背单词" hidden></section>
   <section id="dict" class="view"></section>
   <section id="morph" class="view" hidden></section>
 </main>
@@ -27858,7 +27868,74 @@ window.DICT = {
     });
   }
 
+  const reviewPrefix = "russian-word-review-v1:";
+  const reviewDays = [1, 3, 7, 14, 30, 60];
+  const deck = D.words.map(word => ({
+    word, key: reviewPrefix + JSON.stringify([word.w, word.pos, word.cn])
+  }));
+  const review = new Map();
+  let turn = 0;
+  let current;
+  let reviewTimer;
+  let storageWarning = "";
+  for (const {key} of deck) {
+    try {
+      const record = JSON.parse(localStorage.getItem(key));
+      if (record && Number.isFinite(record.due)) review.set(key, record);
+    } catch { storageWarning = "此浏览器无法读取部分学习记录。"; }
+  }
+  const retryTurn = new Map();
+  function studyCard() {
+    clearTimeout(reviewTimer);
+    const now = Date.now();
+    const ready = deck.filter(({key}) => review.has(key) &&
+      (review.get(key).due <= now || retryTurn.get(key) <= turn));
+    ready.sort((a,b) => review.get(a.key).due - review.get(b.key).due);
+    current = ready[0] || deck.find(({key}) => !review.has(key));
+    const panel = $("#study");
+    if (!current) {
+      const next = Math.min(...Array.from(review.values(), item => item.due));
+      panel.textContent = Number.isFinite(next) ? "本轮已完成。下次复习 " + new Date(next).toLocaleString() : "暂无单词";
+      if (Number.isFinite(next)) reviewTimer = setTimeout(studyCard, Math.min(2147483647, Math.max(next - now, 500)));
+      return;
+    }
+    const {word, key} = current;
+    const lemma = word.stress || word.w;
+    panel.innerHTML = `<article class="study-card"><p>${review.has(key) ? "到期复习" : "新词"}</p>
+      <button type="button" class="w" lang="ru" data-audio="${wordKeys.get(word)}" data-lemma="${esc(norm(lemma))}" aria-label="播放发音 ${esc(lemma)}">${showStress(lemma)} ♫</button>
+      <p id="study-meaning" hidden>${esc(word.pos || "")}　${esc(word.cn || "")}</p>
+      <div class="study-actions"><button data-reveal>查看释义</button></div>
+      <p role="status">${storageWarning}</p></article>`;
+  }
+  $("#study").addEventListener("click", e => {
+    const btn = e.target.closest("button");
+    if (!btn || !current) return;
+    if (btn.hasAttribute("data-audio")) return playWord(btn);
+    if (btn.hasAttribute("data-reveal")) {
+      $("#study-meaning").hidden = false;
+      btn.parentNode.innerHTML = '<button data-grade="miss">没记住</button><button data-grade="yes">记住了</button>';
+      return;
+    }
+    if (!btn.dataset.grade) return;
+    const {key} = current;
+    const last = review.get(key);
+    const missed = btn.dataset.grade === "miss";
+    const level = missed ? 0 : Math.min((last?.level || 0) + 1, reviewDays.length);
+    const record = {level, misses:(last?.misses || 0) + Number(missed),
+      due: Date.now() + (missed ? 60000 : reviewDays[level - 1] * 86400000)};
+    turn++;
+    if (missed) retryTurn.set(key, turn + 2);
+    else retryTurn.delete(key);
+    review.set(key, record);
+    try { localStorage.setItem(key, JSON.stringify(record)); }
+    catch { storageWarning = "此浏览器只能保存本次打开期间的进度。"; }
+    stopWord();
+    studyCard();
+  });
+
   function switchView(name, updateUrl = true) {
+    clearTimeout(reviewTimer);
+    document.body.classList.toggle("studying", name === "study");
     state.view = name;
     document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === name));
     document.querySelectorAll(".view").forEach((v) => (v.hidden = v.id !== name));
@@ -27868,7 +27945,8 @@ window.DICT = {
       history.replaceState({ ...state, dictionary: true, query: $("#q").value }, "", "#view=" + name);
       window.scrollTo(0, 0);
     }
-    if (name === "morph") renderMorph();
+    if (name === "study") studyCard();
+    else if (name === "morph") renderMorph();
     else renderDict();
   }
 
@@ -27918,7 +27996,7 @@ window.DICT = {
       window.scrollTo(0, saved.scroll || 0);
       return;
     }
-    state.view = location.hash === "#view=morph" ? "morph" : "dict";
+    state.view = location.hash === "#view=study" ? "study" : location.hash === "#view=morph" ? "morph" : "dict";
     const query = new URLSearchParams(location.search).get("q") || "";
     state.q = norm(query);
     state.unit = "all";
