@@ -176,7 +176,7 @@ body {
 .usage-label { color: #ffb2d5; font-weight: 700; margin-right: .5rem; }
 .usage-example { background: #311f2d; border-inline-start: 3px solid #df7aaa; border-radius: 5px; margin: .5rem 0; padding: .5rem .75rem; }
 .usage-example p { font-size: 1rem; font-weight: 650; }
-.usage-example span, .declension-source { color: var(--muted); font-size: .88rem; }
+.usage-example > span, .declension-source { color: var(--muted); font-size: .88rem; }
 .declension-panel summary { cursor: pointer; color: #ffb2d5; font-weight: 700; padding-block: .2rem; }
 .declension-panel p { margin: .5rem 0 0; }
 .declension-table { overflow-x: auto; margin-top: .5rem; border: 1px solid var(--line); border-radius: 8px; }
@@ -184,7 +184,14 @@ body {
 .declension-table th, .declension-table td { padding: .35rem .55rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
 .declension-table thead th { background: #432339; color: #ffe0ee; }
 .declension-table tbody tr:last-child > * { border-bottom: 0; }
-.declension-table .word-stress { background: transparent; color: #ffb2d5; font-weight: 750; }
+/* Keep the original accent in the text for copying and accessibility. */
+.word-stress { position: relative; color: #f3b8d4; }
+.word-stress-dot {
+  -webkit-text-emphasis: filled dot;
+  text-emphasis: filled dot;
+  text-emphasis-position: over;
+}
+.stress-spelling { position: absolute; opacity: 0; font-size: 0; }
 .declension-source a { color: #ffb2d5; }
 </style>
 <meta name="theme-color" content="#100c11">
@@ -27672,7 +27679,7 @@ window.DICT = {
     if (!usage) return "";
     return `<section class="usage-panel" aria-label="动词支配和例句">
       <p><span class="usage-label">支配格</span>${esc(usage.pattern)}</p>
-      <div class="usage-example"><p lang="ru">${esc(usage.example)}</p><span>${esc(usage.translation)}</span></div>
+      <div class="usage-example"><p lang="ru">${showStress(usage.example)}</p><span>${esc(usage.translation)}</span></div>
       ${usage.change ? `<p><span class="usage-label">变位提醒</span>${esc(usage.change)}</p>` : ""}
     </section>`;
   }
@@ -27680,7 +27687,9 @@ window.DICT = {
   function showStress(form) {
     return esc(form ?? "—").replace(
       /[аеёиоуыэюяАЕЁИОУЫЭЮЯ]\u0301|[ёЁ]/g,
-      (vowel) => `<mark class="word-stress">${vowel}</mark>`
+      (vowel) => vowel.length === 1
+        ? `<span class="word-stress">${vowel}</span>`
+        : `<span class="word-stress word-stress-dot">${vowel[0]}<span class="stress-spelling">${vowel[1]}</span></span>`
     );
   }
 
