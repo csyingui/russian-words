@@ -1,7 +1,7 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = "russian-dictionary:" + scope.pathname + ":";
-const cacheName = cachePrefix + "bfb32aa8681c7106";
-const paths = new Set(["index.html", "dictionary.webmanifest", "dictionary-192.png", "dictionary-512.png", "word-roots-license.txt", "word-audio/index.js", "word-audio/ru-01.mp3", "word-audio/ru-02.mp3", "word-audio/ru-03.mp3", "word-audio/ru-04.mp3", "word-audio/ru-05.mp3", "word-audio/ru-06.mp3", "word-audio/ru-07.mp3", "word-audio/ru-08.mp3"]);
+const cacheName = cachePrefix + "547f497218c8cc50";
+const paths = new Set(["index.html", "dictionary.webmanifest", "dictionary-192.png", "dictionary-512.png", "word-roots-license.txt", "word-audio/index-v2.js", "word-audio/ru-v2-01.mp3", "word-audio/ru-v2-02.mp3", "word-audio/ru-v2-03.mp3", "word-audio/ru-v2-04.mp3", "word-audio/ru-v2-05.mp3", "word-audio/ru-v2-06.mp3", "word-audio/ru-v2-07.mp3", "word-audio/ru-v2-08.mp3"]);
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {

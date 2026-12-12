@@ -17,4 +17,4 @@
 
 - 页面代码使用 [MIT 许可证](LICENSE)。
 - 补充的词形参考 [OpenRussian](https://en.openrussian.org/dictionary-data) 和 [维基词典重音数据](https://github.com/eugenysilin/russian-ukrainian-stress-data)，这些衍生词形数据按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供。
-- 音频使用 [eSpeak NG](https://github.com/espeak-ng/espeak-ng) 的俄语语音生成。
+- 新版音频使用 [Silero V5 CIS Base](https://github.com/snakers4/silero-models#v5-cis-base-models) 的俄语女声生成，逐词传入词典的重音。模型采用 [MIT 许可证](https://github.com/snakers4/silero-models/blob/master/LICENSE_CIS)。
