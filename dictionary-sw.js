@@ -2,7 +2,7 @@ importScripts("media-range.js");
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = "russian-dictionary:" + scope.pathname + ":";
-const cacheName = cachePrefix + "fsrs-dashboard-1";
+const cacheName = cachePrefix + "smooth-audio-1";
 const paths = new Set(["index.html", "dictionary.webmanifest", "dictionary-192.png", "dictionary-512.png", "word-roots-license.txt", "media-range.js", "word-audio/index-v2.js", "word-audio/ru-v2-01.mp3", "word-audio/ru-v2-02.mp3", "word-audio/ru-v2-03.mp3", "word-audio/ru-v2-04.mp3", "word-audio/ru-v2-05.mp3", "word-audio/ru-v2-06.mp3", "word-audio/ru-v2-07.mp3", "word-audio/ru-v2-08.mp3"]);
 
 self.addEventListener("install", (event) => {
