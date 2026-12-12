@@ -27717,16 +27717,79 @@ window.DICT = {
     $("#return-word").focus({ preventScroll: true });
   }
 
+  // Keep only the active pack decoded. Mobile browsers can resample it to 48 kHz.
+  let audioContext;
+  let decodedPack;
+  function fadeOut(selection) {
+    const {source, gain} = selection;
+    if (!source) return;
+    const now = source.context.currentTime;
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setTargetAtTime(0, now, 0.004);
+    source.stop(now + 0.025);
+  }
+
+  async function playBuffered(selection, pack) {
+    const context = audioContext;
+    await context.resume();
+    if (playback !== selection) return;
+    if (context.state !== "running") throw new Error("Audio unavailable");
+    if (decodedPack?.name !== pack) {
+      const buffer = fetch(`word-audio/${pack}.mp3`).then(response => {
+        if (!response.ok) throw new Error("Audio pack unavailable");
+        return response.arrayBuffer();
+      }).then(bytes => context.decodeAudioData(bytes));
+      decodedPack = {name: pack, buffer};
+    }
+    const buffer = await decodedPack.buffer;
+    if (playback !== selection) return;
+    const source = context.createBufferSource();
+    source.buffer = buffer;
+    const gain = context.createGain();
+    const filter = context.createBiquadFilter();
+    filter.type = "highpass";
+    filter.frequency.value = 65;
+    filter.Q.value = 0.707;
+    source.connect(filter).connect(gain).connect(context.destination);
+    Object.assign(selection, {source, gain});
+    const start = context.currentTime + 0.005;
+    const duration = selection.end - selection.start;
+    // Taper the quiet tail before the trailing guard. Never play the next clip.
+    gain.gain.setValueAtTime(0, start);
+    gain.gain.linearRampToValueAtTime(1, start + 0.018);
+    gain.gain.setValueAtTime(1, start + duration - 0.145);
+    gain.gain.linearRampToValueAtTime(0, start + duration - 0.035);
+    source.onended = () => {
+      source.disconnect();
+      filter.disconnect();
+      gain.disconnect();
+      if (playback === selection) {
+        playback = null;
+        selection.button.removeAttribute("aria-busy");
+      }
+    };
+    source.start(start, selection.start, duration);
+  }
+
+  function playNative(selection, pack) {
+    if (playback !== selection) return;
+    player.src = `word-audio/${pack}.mp3#t=${selection.start},${selection.end.toFixed(6)}`;
+    player.play().catch(error => showAudioError(selection, error));
+  }
+
   function stopWord() {
     clearTimeout(audioTimer);
-    if (playback) playback.button.removeAttribute("aria-busy");
+    if (playback) {
+      playback.button.removeAttribute("aria-busy");
+      fadeOut(playback);
+    }
     playback = null;
     player.pause();
   }
 
   function watchClipEnd() {
     clearTimeout(audioTimer);
-    if (!playback || player.paused || player.seeking || player.currentTime < playback.start - 0.015) return;
+    if (!playback || playback.buffered || player.paused || player.seeking || player.currentTime < playback.start - 0.015) return;
     const remaining = (playback.end - player.currentTime) * 1000;
     if (remaining <= 0) {
       stopWord();
@@ -27737,7 +27800,7 @@ window.DICT = {
   }
 
   player.addEventListener("loadedmetadata", () => {
-    if (playback && Math.abs(player.currentTime - playback.start) > 0.015) {
+    if (playback && !playback.buffered && Math.abs(player.currentTime - playback.start) > 0.015) {
       player.currentTime = playback.start;
     }
   });
@@ -27745,9 +27808,9 @@ window.DICT = {
   // Safari may emit seeked and timeupdate without another playing event.
   player.addEventListener("seeked", watchClipEnd);
   player.addEventListener("timeupdate", watchClipEnd);
-  player.addEventListener("ended", stopWord);
+  player.addEventListener("ended", () => { if (!playback?.buffered) stopWord(); });
   player.addEventListener("error", () => {
-    if (playback) showAudioError(playback);
+    if (playback && !playback.buffered) showAudioError(playback);
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && playback) stopWord();
@@ -27776,10 +27839,25 @@ window.DICT = {
     // Leave the last part of the silent guard outside the playable fragment.
     const selection = { button, start: offset, end: offset + duration - 0.05 };
     playback = selection;
-    player.src = `word-audio/${pack}.mp3#t=${offset},${selection.end.toFixed(6)}`;
-    // The media play request must start during the click on mobile browsers.
     if (navigator.audioSession) navigator.audioSession.type = "playback";
-    player.play().catch((error) => showAudioError(selection, error));
+    const AudioEngine = window.AudioContext || window.webkitAudioContext;
+    if (!AudioEngine || (!audioContext && !navigator.userActivation?.hasBeenActive && navigator.userActivation)) {
+      playNative(selection, pack);
+      return;
+    }
+    try {
+      audioContext ||= new AudioEngine();
+    } catch {
+      playNative(selection, pack);
+      return;
+    }
+    selection.buffered = true;
+    playBuffered(selection, pack).catch(() => {
+      if (playback !== selection) return;
+      decodedPack = null;
+      selection.buffered = false;
+      playNative(selection, pack);
+    });
   }
 
   const CASE_LABELS = ["1 主格", "2 属格", "3 与格", "4 宾格", "5 工具格", "6 前置格"];
