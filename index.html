@@ -195,7 +195,7 @@ body {
 .declension-source a { color: #ffb2d5; }
 body.studying .searchbar, body.studying .stats, body.studying .sub { display:none; }
 #study:not([hidden]) { max-width: 38rem; margin: 1rem auto; }
-.study-card { display:grid; align-content:center; gap:1rem; text-align:center; padding:clamp(1rem,5vw,3rem); min-height: min(64svh,32rem); border:1px solid var(--line); border-radius:1rem; background:var(--card); }
+.study-card { touch-action:pan-y pinch-zoom; display:grid; align-content:center; gap:1rem; text-align:center; padding:clamp(1rem,5vw,3rem); min-height: min(64svh,32rem); border:1px solid var(--line); border-radius:1rem; background:var(--card); }
 .study-card p { margin:0; }
 .study-card .w { justify-self:center; font-size:clamp(1.55rem,7vw,3rem); max-width:100%; overflow-wrap:anywhere; }
 .study-actions { display:flex; gap:.7rem; justify-content:center; }
@@ -27678,7 +27678,7 @@ window.DICT = {
     if (playback !== selection) return;
     stopWord();
     $("#audio-status").textContent = error?.name === "NotAllowedError"
-      ? "浏览器拦截了发音。请在 Safari 或 Chrome 中打开词典，再点一次单词。"
+      ? "请点一下俄语单词开始播放。"
       : "发音加载失败，请检查网络后再点一次单词。";
   }
 
@@ -27877,6 +27877,8 @@ window.DICT = {
   let turn = 0;
   let current;
   let reviewTimer;
+  let awaitingConfirmation = false;
+  let gesture;
   let storageWarning = "";
   for (const {key} of deck) {
     try {
@@ -27886,6 +27888,8 @@ window.DICT = {
   }
   const retryTurn = new Map();
   function studyCard() {
+    awaitingConfirmation = false;
+    gesture = null;
     clearTimeout(reviewTimer);
     const now = Date.now();
     const ready = deck.filter(({key}) => review.has(key) &&
@@ -27903,23 +27907,16 @@ window.DICT = {
     const lemma = word.stress || word.w;
     panel.innerHTML = `<article class="study-card"><p>${review.has(key) ? "到期复习" : "新词"}</p>
       <button type="button" class="w" lang="ru" data-audio="${wordKeys.get(word)}" data-lemma="${esc(norm(lemma))}" aria-label="播放发音 ${esc(lemma)}">${showStress(lemma)} ♫</button>
-      <p id="study-meaning" hidden>${esc(word.pos || "")}　${esc(word.cn || "")}</p>
-      <div class="study-actions"><button data-reveal>查看释义</button></div>
+      <div id="study-details" hidden></div>
+      <div class="study-actions"><button data-grade="yes">← 背过了</button><button data-grade="miss">没背过 →</button></div>
       <p role="status">${storageWarning}</p></article>`;
+    playWord(panel.querySelector("[data-audio]"));
   }
-  $("#study").addEventListener("click", e => {
-    const btn = e.target.closest("button");
-    if (!btn || !current) return;
-    if (btn.hasAttribute("data-audio")) return playWord(btn);
-    if (btn.hasAttribute("data-reveal")) {
-      $("#study-meaning").hidden = false;
-      btn.parentNode.innerHTML = '<button data-grade="miss">没记住</button><button data-grade="yes">记住了</button>';
-      return;
-    }
-    if (!btn.dataset.grade) return;
-    const {key} = current;
+
+  function gradeStudy(missed) {
+    if (!current || awaitingConfirmation) return;
+    const {key, word} = current;
     const last = review.get(key);
-    const missed = btn.dataset.grade === "miss";
     const level = missed ? 0 : Math.min((last?.level || 0) + 1, reviewDays.length);
     const record = {level, misses:(last?.misses || 0) + Number(missed),
       due: Date.now() + (missed ? 60000 : reviewDays[level - 1] * 86400000)};
@@ -27929,13 +27926,54 @@ window.DICT = {
     review.set(key, record);
     try { localStorage.setItem(key, JSON.stringify(record)); }
     catch { storageWarning = "此浏览器只能保存本次打开期间的进度。"; }
-    stopWord();
-    studyCard();
+    if (!missed) {
+      studyCard();
+      return;
+    }
+    awaitingConfirmation = true;
+    const details = $("#study-details");
+    const notes = [word.grammar, ...(word.ext?.usage || [])].filter(Boolean);
+    details.innerHTML = `<p><strong>${esc(word.cn || "")}</strong>　${esc(word.pos || "")}</p>
+      ${usagePanel(word.verbUsage)}${declensionPanel(word.declension)}${conjugationPanel(word.conjugation)}
+      ${notes.map(note => `<p>${esc(note)}</p>`).join("")}`;
+    details.querySelectorAll("details").forEach(table => { table.open = true; });
+    details.hidden = false;
+    $("#study .study-actions").innerHTML = '<button data-next>看完了，下一词</button>';
+    $("#study [role=status]").textContent = storageWarning;
+  }
+
+  const study = $("#study");
+  study.addEventListener("click", e => {
+    const btn = e.target.closest("button");
+    if (!btn || !current) return;
+    if (btn.hasAttribute("data-audio")) playWord(btn);
+    else if (btn.hasAttribute("data-next") && awaitingConfirmation) {
+      window.scrollTo(0, 0);
+      studyCard();
+    } else if (btn.dataset.grade) gradeStudy(btn.dataset.grade === "miss");
+  });
+  study.addEventListener("pointerdown", e => {
+    if (!e.isPrimary || e.button !== 0 || awaitingConfirmation) return;
+    gesture = {id:e.pointerId, x:e.clientX, y:e.clientY};
+  });
+  study.addEventListener("pointercancel", () => { gesture = null; });
+  study.addEventListener("pointerup", e => {
+    if (gesture?.id !== e.pointerId) return;
+    const dx = e.clientX - gesture.x;
+    const dy = e.clientY - gesture.y;
+    gesture = null;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    // Swiping from a button must not also activate it on release.
+    const blockClick = event => { event.stopImmediatePropagation(); event.preventDefault(); };
+    study.addEventListener("click", blockClick, {capture:true, once:true});
+    setTimeout(() => study.removeEventListener("click", blockClick, true), 0);
+    gradeStudy(dx > 0);
   });
 
   function switchView(name, updateUrl = true) {
     clearTimeout(reviewTimer);
     document.body.classList.toggle("studying", name === "study");
+    if (state.view === "study" && name !== "study") stopWord();
     state.view = name;
     document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === name));
     document.querySelectorAll(".view").forEach((v) => (v.hidden = v.id !== name));
