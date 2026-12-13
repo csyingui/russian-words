@@ -1,0 +1,293 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e0d12"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>Чэн Сыи · Резюме</title><style>:root {
+  color-scheme: dark;
+  --pink: #ffc1d9;
+  --line: #39343d;
+  --ink: #faf6fa;
+  background: #0e0d12;
+  color: var(--ink);
+  font:
+    16px/1.7 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    Arial,
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  max-width: 930px;
+  padding: 0 max(6vw, 20px) env(safe-area-inset-bottom);
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+}
+a {
+  color: var(--pink);
+  text-underline-offset: 0.28em;
+}
+a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 5px;
+}
+header,
+.brand,
+nav,
+.cv-actions,
+.project-links {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  min-height: 80px;
+  gap: 12px;
+}
+header a,
+.visit,
+.primary,
+footer a {
+  text-decoration: none;
+}
+.brand {
+  color: inherit;
+  letter-spacing: 0.14em;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.brand svg {
+  width: 35px;
+  height: 36px;
+}
+nav a {
+  padding: 10px;
+  color: #ccc4ce;
+  font-size: 14px;
+}
+nav a:last-child {
+  padding-right: 0;
+}
+nav [aria-current] {
+  color: var(--pink);
+  text-decoration: underline;
+}
+.cv-header {
+  padding: clamp(32px, 6vw, 62px) 0;
+}
+.kicker,
+small {
+  font-size: 14px;
+  color: var(--pink);
+  letter-spacing: 0.04em;
+}
+.kicker:before {
+  content: '';
+  display: inline-block;
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+h1,
+h2,
+h3,
+dl,
+dd,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(38px, 8vw, 66px);
+  font-weight: 540;
+  letter-spacing: -0.045em;
+  line-height: 1.14;
+  margin: 14px 0;
+}
+:lang(zh) h1 {
+  letter-spacing: 0.04em;
+}
+.cv-header span {
+  color: #e5dfe6;
+  font-size: 17px;
+}
+.cv-actions {
+  margin-top: 26px;
+  gap: 14px 22px;
+  flex-wrap: wrap;
+}
+.primary,
+.visit {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 550;
+}
+.primary {
+  color: #21161f;
+  background: var(--pink);
+  border-radius: 99px;
+  padding: 0 22px;
+}
+section {
+  border-top: 1px solid var(--line);
+  padding: 28px 0;
+  display: grid;
+  grid-template-columns: minmax(130px, 24%) 1fr;
+  gap: 14px 20px;
+}
+section > * {
+  grid-column: 2;
+}
+section h2 {
+  grid-area: 1/1;
+  font-size: 18px;
+  line-height: 1.45;
+  font-weight: 550;
+  color: var(--pink);
+}
+h3 {
+  font-size: 20px;
+  font-weight: 560;
+  line-height: 1.38;
+  margin-bottom: 7px;
+}
+small {
+  display: block;
+  margin-bottom: 6px;
+}
+p,
+dd {
+  color: #ddd8e1;
+}
+.project-links {
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  margin: 10px 0 16px;
+}
+.project-links a {
+  padding: 7px 0;
+  font-size: 15px;
+}
+.field {
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr);
+  gap: 6px 16px;
+  padding: 11px 0;
+}
+.field + .field {
+  border-top: 1px solid #28242d;
+}
+.field:first-child {
+  padding-top: 0;
+}
+.field:last-child {
+  padding-bottom: 0;
+}
+dt {
+  color: #fff6fb;
+  font-weight: 520;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 40px;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+footer i {
+  font:
+    italic 24px Georgia,
+    serif;
+}
+@media (min-width: 1060px) {
+  body {
+    padding-inline: 60px;
+  }
+}
+@media (max-width: 680px) {
+  section {
+    display: block;
+    padding: 23px 0;
+  }
+  h2 {
+    margin-bottom: 12px;
+  }
+  .brand {
+    font-size: 12px;
+  }
+  nav a {
+    padding: 12px 8px;
+  }
+  header {
+    min-height: 70px;
+  }
+  .field {
+    grid-template-columns: 27% 1fr;
+    gap: 4px 14px;
+  }
+  .cv-actions {
+    gap: 10px 17px;
+  }
+  :lang(ru) .field,
+  :lang(en) .field {
+    display: block;
+  }
+  dt {
+    margin-bottom: 2px;
+  }
+}
+@media (max-width: 359px) {
+  .brand span {
+    display: none;
+  }
+  .field {
+    display: block;
+  }
+  .primary {
+    padding: 0 16px;
+  }
+}
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+  }
+  header,
+  .cv-actions,
+  footer {
+    display: none;
+  }
+  :root,
+  p,
+  dd,
+  a,
+  section h2,
+  dt,
+  small,
+  .kicker,
+  .cv-header span {
+    background: white;
+    color: #211721;
+    font-size: 10pt;
+  }
+  h1 {
+    font-size: 22pt;
+  }
+  section,
+  .cv-header {
+    padding: 10px 0;
+  }
+  .field {
+    padding: 3px 0;
+  }
+  section {
+    break-inside: avoid;
+  }
+}
+</style></head><body><header><a class="brand" href="../?lang=ru#intro"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 54" fill="none" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4f9"/><stop offset=".67" stop-color="#ffb6cf"/><stop offset="1" stop-color="#e6b7dc"/></linearGradient></defs>
+<path stroke="url(#r)" d="M28.00 22.30 30.07 22.37 32.12 22.58 34.14 22.92 36.11 23.39 38.02 23.99 39.86 24.71 41.60 25.54 43.24 26.48 44.76 27.52 46.16 28.64 47.42 29.83 48.53 31.09 49.49 32.40 50.29 33.74 50.92 35.10 51.38 36.47 51.68 37.83 51.80 39.17 51.75 40.48 51.53 41.74 51.15 42.93 50.60 44.05 49.91 45.08 49.06 46.01 48.08 46.83 46.98 47.52 45.75 48.09 44.43 48.52 43.01 48.80 41.51 48.93 39.95 48.91 38.34 48.74 36.70 48.40 35.04 47.91 33.37 47.26 31.71 46.46 30.08 45.51 28.48 44.41 26.94 43.19 25.47 41.83 24.07 40.36 22.76 38.78 21.56 37.11 20.47 35.35 19.49 33.52 18.64 31.64 17.93 29.72 17.35 27.78 16.92 25.82 16.62 23.88 16.47 21.95 16.47 20.06 16.60 18.22 16.88 16.45 17.28 14.77 17.81 13.17 18.46 11.69 19.23 10.33 20.09 9.10 21.04 8.01 22.08 7.08 23.18 6.30 24.34 5.69 25.53 5.25 26.76 4.99 28.00 4.90 29.24 4.99 30.47 5.25 31.66 5.69 32.82 6.30 33.92 7.08 34.96 8.01 35.91 9.10 36.77 10.33 37.54 11.69 38.19 13.17 38.72 14.77 39.12 16.45 39.40 18.22 39.53 20.06 39.53 21.95 39.38 23.88 39.08 25.82 38.65 27.78 38.07 29.72 37.36 31.64 36.51 33.52 35.53 35.35 34.44 37.11 33.24 38.78 31.93 40.36 30.53 41.83 29.06 43.19 27.52 44.41 25.92 45.51 24.29 46.46 22.63 47.26 20.96 47.91 19.30 48.40 17.66 48.74 16.05 48.91 14.49 48.93 12.99 48.80 11.57 48.52 10.25 48.09 9.02 47.52 7.92 46.83 6.94 46.01 6.09 45.08 5.40 44.05 4.85 42.93 4.47 41.74 4.25 40.48 4.20 39.17 4.32 37.83 4.62 36.47 5.08 35.10 5.71 33.74 6.51 32.40 7.47 31.09 8.58 29.83 9.84 28.64 11.24 27.52 12.76 26.48 14.40 25.54 16.14 24.71 17.98 23.99 19.89 23.39 21.86 22.92 23.88 22.58 25.93 22.37 28.00 22.30Z"/><path stroke-linecap="butt" stroke="#09090d" stroke-width="6.6" d="M37.96 48.67 36.71 48.40 35.45 48.04 34.18 47.59 32.91 47.06 31.66 46.43 30.42 45.72 29.19 44.92 28.00 44.05 26.84 43.10 25.72 42.08 24.64 40.98 23.61 39.83 22.63 38.61 21.72 37.34 20.87 36.02 20.08 34.66"/><path stroke="#ffe6ee" d="M37.96 48.67 36.71 48.40 35.45 48.04 34.18 47.59 32.91 47.06 31.66 46.43 30.42 45.72 29.19 44.92 28.00 44.05 26.84 43.10 25.72 42.08 24.64 40.98 23.61 39.83 22.63 38.61 21.72 37.34 20.87 36.02 20.08 34.66"/><path stroke="#09090d" stroke-width="6.6" d="M38.32 13.54 38.72 14.76 39.04 16.03 39.28 17.35 39.45 18.72 39.53 20.12 39.54 21.55 39.46 23.00 39.30 24.47 39.06 25.96 38.73 27.44 38.33 28.92 37.84 30.39 37.27 31.84 36.63 33.27 35.92 34.67 35.13 36.03"/><path stroke="#ffe6ee" d="M38.32 13.54 38.72 14.76 39.04 16.03 39.28 17.35 39.45 18.72 39.53 20.12 39.54 21.55 39.46 23.00 39.30 24.47 39.06 25.96 38.73 27.44 38.33 28.92 37.84 30.39 37.27 31.84 36.63 33.27 35.92 34.67 35.13 36.03"/><path stroke="#09090d" stroke-width="6.6" d="M7.72 30.79 8.58 29.84 9.52 28.93 10.54 28.05 11.64 27.23 12.81 26.45 14.05 25.73 15.34 25.07 16.70 24.48 18.10 23.94 19.55 23.48 21.04 23.10 22.55 22.78 24.09 22.55 25.65 22.39 27.22 22.31 28.79 22.31"/><path stroke="#ffe6ee" d="M7.72 30.79 8.58 29.84 9.52 28.93 10.54 28.05 11.64 27.23 12.81 26.45 14.05 25.73 15.34 25.07 16.70 24.48 18.10 23.94 19.55 23.48 21.04 23.10 22.55 22.78 24.09 22.55 25.65 22.39 27.22 22.31 28.79 22.31"/></svg> <span>CHENG SIYI</span></a><nav aria-label="Язык"><a href="./index.html" lang="zh" hreflang="zh" >中文</a><a href="./en.html" lang="en" hreflang="en" >EN</a><a href="./ru.html" lang="ru" hreflang="ru" aria-current="page">RU</a></nav></header><main class="paper"><div class="cv-header"><div class="kicker">Резюме · Шанхай</div><h1>Чэн Сыи</h1><span>Анна  /  程思怡</span><div class="cv-actions"><a class="primary" href="../resume/Cheng-Siyi-RU.pdf" download="" target="_blank" rel="noreferrer">Скачать PDF</a><a class="visit" href="../?lang=ru#intro">В музей &nbsp;↗</a></div></div><section><h2>О себе</h2><p>Я изучаю русский язык и управление бизнесом в Шанхайском университете иностранных языков. Мне захотелось разобраться в составе русских слов. С помощью ИИ я создала онлайн-словарь на материале своих учебников.</p></section><section><h2>Образование</h2><article><small>Сентябрь 2026 – настоящее время</small><h3>Шанхайский университет иностранных языков</h3><p>Русский язык и управление бизнесом</p></article></section><section><h2>Проекты</h2><article class="project-copy"><h3>Словарь русского словообразования</h3><p>Поиск по слову, корню, аффиксу или китайскому переводу. В словаре можно увидеть приставку, корень, суффикс и окончание.</p><div class="project-links"><a class="link" href="https://csyingui.github.io/russian-words/" target="_blank" rel="noreferrer"> Открыть проект</a><a class="link" href="https://github.com/csyingui/russian-words" target="_blank" rel="noreferrer"> Репозиторий GitHub</a></div><dl><div class="field"><dt>Моя роль</dt><dd>Личный проект. Я сформулировала учебные задачи и руководила разработкой с помощью ИИ.</dd></div><div class="field"><dt>Технологии</dt><dd>HTML, CSS, JavaScript · GitHub Pages</dd></div></dl></article></section><section><h2>Навыки</h2><dl><div class="field"><dt>Языки</dt><dd>Китайский (родной), русский (начальный уровень), английский</dd></div><div class="field"><dt>Веб-дизайн</dt><dd>Самостоятельно проектирую сайты и приложения с помощью ИИ.</dd></div><div class="field"><dt>ИИ</dt><dd>Работаю с GPT, Codex и dsh. Формулирую требования и направляю работу ИИ.</dd></div><div class="field"><dt>Язык C</dt><dd>Программирование на языке C.</dd></div><div class="field"><dt>Парсинг</dt><dd>Пишу программы для сбора данных с веб-страниц.</dd></div><div class="field"><dt>WPS</dt><dd>Работа с документами в WPS Office.</dd></div><div class="field"><dt>Фото и видео</dt><dd>Фотография, видеомонтаж и дизайн.</dd></div><div class="field"><dt>Гучжэн</dt><dd>Игра на гучжэне, восьмой уровень.</dd></div></dl></section><section><h2>Контакты</h2><dl><div class="field"><dt>GitHub</dt><dd><a href="https://github.com/csyingui" target="_blank" rel="noreferrer">https://github.com/csyingui</a> </dd></div></dl></section></main><footer><a href="../?lang=ru#intro">THE WORLD OF <i>Me</i> &nbsp;↗</a></footer></body></html>
