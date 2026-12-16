@@ -239,6 +239,31 @@ progress::-webkit-progress-value {background:var(--p)}
 #study-details {text-align:left;overflow-wrap:anywhere}
 #study-details>p {margin:10px 0}
 .study-card:has(#study-details:not([hidden])) {touch-action:auto}
+.word-morph{margin:9px 0 3px;border:1px solid var(--line,#dfe5ef);border-radius:11px;background:#f9fbff;color:#263457}
+.word-morph summary{padding:8px 11px;cursor:pointer;font-size:.88rem;font-weight:750;color:#354a79;min-height:39px}
+.word-morph summary:focus-visible{outline:2px solid #6d8ab5;outline-offset:1px}
+.wm-body{padding:0 10px 10px}
+.wm-word{display:flex;flex-wrap:wrap;gap:3px;margin:1px 0 10px}
+.wm-word .wm-fragment{display:inline-flex;align-items:center;justify-content:center;border:1px solid #ccd7e8;border-radius:7px;padding:3px 6px;min-width:1.35em;font-weight:750;font-size:1.07rem;color:#344367;background:#edf2fb}
+.wm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0}
+.wm-cell{min-width:0;border:1px solid #e1e7f1;border-radius:7px;padding:5px 7px;background:#fff;color:#354567}
+.wm-cell dt{margin:0;color:#4f5c75;font-size:.74rem;font-weight:700}
+.wm-cell dd{margin:1px 0 0;font-size:.93rem;line-height:1.4;font-weight:650;overflow-wrap:anywhere}
+.wm-cell small{display:inline-block;font-size:.71rem;font-weight:500;color:#52647c;margin-left:3px}
+.wm-sep,.wm-muted{font-weight:450;color:#52627e}
+.wm-note{font-size:.79rem;line-height:1.55;margin:7px 0 0;color:#536681}
+.wm-note a{color:#385a92;text-underline-offset:2px;white-space:nowrap}
+.wm-word .wm-r{background:#e2ecff;color:#264880;border-color:#b3c9ee}
+.wm-word .wm-p{background:#dceedf;color:#235f55;border-color:#a6cdbd}
+.wm-word .wm-s,.wm-word .wm-f{background:#f9e5f0;color:#7d355a;border-color:#dfacc6}
+.wm-word .wm-f{border-style:dashed}
+.wm-word .wm-x{background:#eee4fd;color:#573680;border-color:#c9b4e3}
+.wm-word .wm-e{background:#fcf0d2;color:#714f15;border-color:#e2ce98}
+.wm-word .wm-u,.wm-word .wm-whole{background:#edf0f4;color:#516077;border-style:dashed}
+.wm-cell.wm-stem{background:#e9f1ff;border-color:#bfd0ed}
+@media(max-width:410px){.wm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.part.k-f { color:var(--s,#7d355a);background:var(--s-bg,#f9e5f0);border-color:#8a4c70;border-style:dashed }
+
 </style>
 <meta name="theme-color" content="#100c11">
 <link rel="manifest" href="dictionary.webmanifest">
@@ -252,7 +277,7 @@ progress::-webkit-progress-value {background:var(--p)}
     <div class="brand">
 
       <h1>俄语构词词典</h1>
-      <p class="sub">课本单词 · 词根 / 前缀 / 后缀 / 词尾拆解</p>
+      <p class="sub">课本单词 · 词根、词缀、词尾与词干</p>
     </div>
     <div class="stats" id="stats"></div>
   </div>
@@ -27593,13 +27618,16 @@ window.DICT = {
 
 </script>
 <script src="word-audio/index-v2.js"></script>
+<script src="word-structure.js"></script>
 <script>
 /* 俄语构词词典 —— 前端逻辑（无依赖，file:// 直接可用） */
 (function () {
   const D = window.DICT || { words: [], morphemes: [], units: [], stats: {}, generated: "" };
 
+  window.WORD_STRUCTURE?.activate(D);
+
   const TYPE = {
-    p: "前缀", r: "词根 / 词干", s: "后缀", e: "词尾", post: "后置词缀", i: "连接元音", whole: "整体词素"
+    p: "前缀", r: "词根", s: "后缀", f: "构形后缀", e: "词尾", post: "尾缀", i: "连接元音", whole: "整体词素"
   };
 
   const state = { q: "", unit: "all", view: "dict", morph: null, depth: 0 };
@@ -27656,7 +27684,7 @@ window.DICT = {
     if (!state.q) return true;
     const q = state.q;
     const hay = [w.w, w.cn, w.aspect, w.grammar, w.note, w.verbUsage?.pattern,
-      w.verbUsage?.example, w.conjugation?.forms?.join(" "), w.declension?.singular?.join(" "), w.declension?.plural?.join(" "),
+      w.verbUsage?.example, window.WORD_STRUCTURE?.stem(w), w.conjugation?.forms?.join(" "), w.declension?.singular?.join(" "), w.declension?.plural?.join(" "),
       (w.parts || []).map((p) => p.t + " " + p.m).join(" ")].join(" ");
     return norm(hay).includes(q) || norm(w.w).includes(q);
   }
@@ -27953,6 +27981,7 @@ window.DICT = {
         ${(w.units || [w.unit]).filter(Boolean).map((unit) => `<span class="pos unit-label">${esc(unitLabel(unit))}</span>`).join("")}
       </div>
       <div class="split">${parts || '<span class="todo">词素拆分待补</span>'}</div>
+      ${window.WORD_STRUCTURE?.panel(w, esc, showStress) || ""}
       ${usagePanel(w.verbUsage)}
       ${conjugationPanel(w.conjugation)}
       ${declensionPanel(w.declension)}
@@ -27972,7 +28001,7 @@ window.DICT = {
   /* ---------- 词素表视图 ---------- */
   function renderMorph() {
     const box = $("#morph");
-    const groups = ["p", "r", "s", "e", "post", "i", "whole"];
+    const groups = ["p", "r", "s", "f", "e", "post", "i", "whole"];
     let html = `<div class="hint">点词素可以回词典里筛出所有含它的词。带「·」的是课本外补充的例子。</div>`;
     groups.forEach((k) => {
       const items = D.morphemes.filter((m) => m.k === k && (state.q ? norm(m.t).includes(state.q) || norm(m.m).includes(state.q) : true));
