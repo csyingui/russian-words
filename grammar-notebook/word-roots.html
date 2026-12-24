@@ -193,6 +193,7 @@ body {
 }
 .stress-spelling { position: absolute; opacity: 0; font-size: 0; }
 .declension-source a { color: #ffb2d5; }
+.past-table thead a { color: inherit; text-underline-offset: .2em; }
 
 body.studying .searchbar, body.studying .stats, body.studying .sub { display:none; }
 #study:not([hidden]) { max-width: 38rem; margin: 1rem auto; }
@@ -315,7 +316,7 @@ var MemorySchedule=(()=>{var V=Object.defineProperty;var st=Object.getOwnPropert
 </script>
 <script>
 window.DICT = {
-  "generated": "2026-12-12",
+  "generated": "2026-12-24",
   "units": [
     {
       "id": "13",
@@ -522,7 +523,23 @@ window.DICT = {
           "помога́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/помогать"
+        "url": "https://en.openrussian.org/ru/помогать",
+        "past": [
+          "помога́л",
+          "помога́ла",
+          "помога́ло",
+          "помога́ли"
+        ],
+        "relatedPast": {
+          "lemma": "помо́чь",
+          "forms": [
+            "помо́г",
+            "помогла́",
+            "помогло́",
+            "помогли́"
+          ],
+          "url": "https://en.openrussian.org/ru/помочь"
+        }
       }
     },
     {
@@ -557,7 +574,7 @@ window.DICT = {
           "неволя 不自由"
         ]
       },
-      "note": "未完成体 позволя́ть；Позво́льте представи́ться 请允许我自我介绍",
+      "note": "未完成体 позволя́ть；Позво́льте предста́виться 请允许我自我介绍",
       "unit": "13",
       "verbUsage": {
         "pattern": "кому? 第3格（允许谁）＋不定式（允许做什么）。",
@@ -576,7 +593,23 @@ window.DICT = {
           "позво́лят"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/позволить"
+        "url": "https://en.openrussian.org/ru/позволить",
+        "past": [
+          "позво́лил",
+          "позво́лила",
+          "позво́лило",
+          "позво́лили"
+        ],
+        "relatedPast": {
+          "lemma": "позволя́ть",
+          "forms": [
+            "позволя́л",
+            "позволя́ла",
+            "позволя́ло",
+            "позволя́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/позволять"
+        }
       }
     },
     {
@@ -617,7 +650,7 @@ window.DICT = {
           "представле́ние 演出；概念"
         ]
       },
-      "note": "完成体 представи́ться",
+      "note": "完成体 предста́виться",
       "unit": "13",
       "verbUsage": {
         "pattern": "кому? 第3格（向谁自我介绍）；кем? 第5格（自称什么身份，另一用法）。",
@@ -636,7 +669,23 @@ window.DICT = {
           "представля́ются"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/представляться"
+        "url": "https://en.openrussian.org/ru/представляться",
+        "past": [
+          "представля́лся",
+          "представля́лась",
+          "представля́лось",
+          "представля́лись"
+        ],
+        "relatedPast": {
+          "lemma": "предста́виться",
+          "forms": [
+            "предста́вился",
+            "предста́вилась",
+            "предста́вилось",
+            "предста́вились"
+          ],
+          "url": "https://en.openrussian.org/ru/представиться"
+        }
       }
     },
     {
@@ -691,7 +740,23 @@ window.DICT = {
           "разреша́т"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/разрешить"
+        "url": "https://en.openrussian.org/ru/разрешить",
+        "past": [
+          "разреши́л",
+          "разреши́ла",
+          "разреши́ло",
+          "разреши́ли"
+        ],
+        "relatedPast": {
+          "lemma": "разреша́ть",
+          "forms": [
+            "разреша́л",
+            "разреша́ла",
+            "разреша́ло",
+            "разреша́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/разрешать"
+        }
       }
     },
     {
@@ -1416,7 +1481,13 @@ window.DICT = {
           "у́чатся"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/учиться"
+        "url": "https://en.openrussian.org/ru/учиться",
+        "past": [
+          "учи́лся",
+          "учи́лась",
+          "учи́лось",
+          "учи́лись"
+        ]
       }
     },
     {
@@ -1466,7 +1537,13 @@ window.DICT = {
           "у́чат"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/учить"
+        "url": "https://en.openrussian.org/ru/учить",
+        "past": [
+          "учи́л",
+          "учи́ла",
+          "учи́ло",
+          "учи́ли"
+        ]
       }
     },
     {
@@ -1515,7 +1592,13 @@ window.DICT = {
           "чита́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/читать"
+        "url": "https://en.openrussian.org/ru/читать",
+        "past": [
+          "чита́л",
+          "чита́ла",
+          "чита́ло",
+          "чита́ли"
+        ]
       }
     },
     {
@@ -1569,7 +1652,13 @@ window.DICT = {
           "пи́шут"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/писать"
+        "url": "https://en.openrussian.org/ru/писать",
+        "past": [
+          "писа́л",
+          "писа́ла",
+          "писа́ло",
+          "писа́ли"
+        ]
       }
     },
     {
@@ -1619,7 +1708,13 @@ window.DICT = {
           "говоря́т"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/говорить"
+        "url": "https://en.openrussian.org/ru/говорить",
+        "past": [
+          "говори́л",
+          "говори́ла",
+          "говори́ло",
+          "говори́ли"
+        ]
       }
     },
     {
@@ -1681,7 +1776,13 @@ window.DICT = {
           "разгова́ривают"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/разговаривать"
+        "url": "https://en.openrussian.org/ru/разговаривать",
+        "past": [
+          "разгова́ривал",
+          "разгова́ривала",
+          "разгова́ривало",
+          "разгова́ривали"
+        ]
       }
     },
     {
@@ -1735,7 +1836,13 @@ window.DICT = {
           "знако́мятся"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/знакомиться"
+        "url": "https://en.openrussian.org/ru/знакомиться",
+        "past": [
+          "знако́мился",
+          "знако́милась",
+          "знако́милось",
+          "знако́мились"
+        ]
       }
     },
     {
@@ -1794,7 +1901,13 @@ window.DICT = {
           "познако́мятся"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/познакомиться"
+        "url": "https://en.openrussian.org/ru/познакомиться",
+        "past": [
+          "познако́мился",
+          "познако́милась",
+          "познако́милось",
+          "познако́мились"
+        ]
       }
     },
     {
@@ -1839,7 +1952,14 @@ window.DICT = {
           "зову́т"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/звать"
+        "url": "https://en.openrussian.org/ru/звать",
+        "past": [
+          "зва́л",
+          "звала́",
+          "зва́ло",
+          "зва́ли"
+        ],
+        "pastNote": "中性 зва́ло；规范词典也允许 звало́。"
       }
     },
     {
@@ -1884,7 +2004,14 @@ window.DICT = {
           "живу́т"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/жить"
+        "url": "https://en.openrussian.org/ru/жить",
+        "past": [
+          "жи́л",
+          "жила́",
+          "жи́ло",
+          "жи́ли"
+        ],
+        "pastNote": "中性另有 жило́ 的读法。"
       }
     },
     {
@@ -1934,7 +2061,13 @@ window.DICT = {
           "рабо́тают"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/работать"
+        "url": "https://en.openrussian.org/ru/работать",
+        "past": [
+          "рабо́тал",
+          "рабо́тала",
+          "рабо́тало",
+          "рабо́тали"
+        ]
       }
     },
     {
@@ -2385,7 +2518,13 @@ window.DICT = {
           "слу́жат"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/служить"
+        "url": "https://en.openrussian.org/ru/служить",
+        "past": [
+          "служи́л",
+          "служи́ла",
+          "служи́ло",
+          "служи́ли"
+        ]
       }
     },
     {
@@ -2489,7 +2628,13 @@ window.DICT = {
           "пойду́т"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/пойти"
+        "url": "https://en.openrussian.org/ru/пойти",
+        "past": [
+          "пошёл",
+          "пошла́",
+          "пошло́",
+          "пошли́"
+        ]
       }
     },
     {
@@ -2920,7 +3065,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/находиться"
+        "url": "https://en.openrussian.org/ru/находиться",
+        "past": [
+          "находи́лся",
+          "находи́лась",
+          "находи́лось",
+          "находи́лись"
+        ]
       }
     },
     {
@@ -2960,7 +3111,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/повесить"
+        "url": "https://en.openrussian.org/ru/повесить",
+        "past": [
+          "пове́сил",
+          "пове́сила",
+          "пове́сило",
+          "пове́сили"
+        ]
       }
     },
     {
@@ -2995,7 +3152,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/вешать"
+        "url": "https://en.openrussian.org/ru/вешать",
+        "past": [
+          "ве́шал",
+          "ве́шала",
+          "ве́шало",
+          "ве́шали"
+        ]
       }
     },
     {
@@ -3079,7 +3242,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/положить"
+        "url": "https://en.openrussian.org/ru/положить",
+        "past": [
+          "положи́л",
+          "положи́ла",
+          "положи́ло",
+          "положи́ли"
+        ]
       }
     },
     {
@@ -3114,7 +3283,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/класть"
+        "url": "https://en.openrussian.org/ru/класть",
+        "past": [
+          "кла́л",
+          "кла́ла",
+          "кла́ло",
+          "кла́ли"
+        ]
       }
     },
     {
@@ -3143,7 +3318,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/понять"
+        "url": "https://en.openrussian.org/ru/понять",
+        "past": [
+          "по́нял",
+          "поняла́",
+          "по́няло",
+          "по́няли"
+        ]
       }
     },
     {
@@ -3183,7 +3364,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/поставить"
+        "url": "https://en.openrussian.org/ru/поставить",
+        "past": [
+          "поста́вил",
+          "поста́вила",
+          "поста́вило",
+          "поста́вили"
+        ]
       }
     },
     {
@@ -3218,7 +3405,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/ставить"
+        "url": "https://en.openrussian.org/ru/ставить",
+        "past": [
+          "ста́вил",
+          "ста́вила",
+          "ста́вило",
+          "ста́вили"
+        ]
       }
     },
     {
@@ -3253,7 +3446,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/прийти"
+        "url": "https://en.openrussian.org/ru/прийти",
+        "past": [
+          "пришёл",
+          "пришла́",
+          "пришло́",
+          "пришли́"
+        ]
       }
     },
     {
@@ -3331,7 +3530,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/прочитать"
+        "url": "https://en.openrussian.org/ru/прочитать",
+        "past": [
+          "прочита́л",
+          "прочита́ла",
+          "прочита́ло",
+          "прочита́ли"
+        ]
       }
     },
     {
@@ -3371,7 +3576,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/прочитывать"
+        "url": "https://en.openrussian.org/ru/прочитывать",
+        "past": [
+          "прочи́тывал",
+          "прочи́тывала",
+          "прочи́тывало",
+          "прочи́тывали"
+        ]
       }
     },
     {
@@ -3444,7 +3655,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/убрать"
+        "url": "https://en.openrussian.org/ru/убрать",
+        "past": [
+          "убра́л",
+          "убрала́",
+          "убра́ло",
+          "убра́ли"
+        ]
       }
     },
     {
@@ -3484,7 +3701,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/убирать"
+        "url": "https://en.openrussian.org/ru/убирать",
+        "past": [
+          "убира́л",
+          "убира́ла",
+          "убира́ло",
+          "убира́ли"
+        ]
       }
     },
     {
@@ -3529,7 +3752,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/договориться"
+        "url": "https://en.openrussian.org/ru/договориться",
+        "past": [
+          "договори́лся",
+          "договори́лась",
+          "договори́лось",
+          "договори́лись"
+        ]
       }
     },
     {
@@ -3574,7 +3803,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/договариваться"
+        "url": "https://en.openrussian.org/ru/договариваться",
+        "past": [
+          "догова́ривался",
+          "догова́ривалась",
+          "догова́ривалось",
+          "догова́ривались"
+        ]
       }
     },
     {
@@ -3662,7 +3897,23 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/пить"
+        "url": "https://en.openrussian.org/ru/пить",
+        "past": [
+          "пи́л",
+          "пила́",
+          "пи́ло",
+          "пи́ли"
+        ],
+        "relatedPast": {
+          "lemma": "вы́пить",
+          "forms": [
+            "вы́пил",
+            "вы́пила",
+            "вы́пило",
+            "вы́пили"
+          ],
+          "url": "https://en.openrussian.org/ru/выпить"
+        }
       }
     },
     {
@@ -4109,7 +4360,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/подготовить"
+        "url": "https://en.openrussian.org/ru/подготовить",
+        "past": [
+          "подгото́вил",
+          "подгото́вила",
+          "подгото́вило",
+          "подгото́вили"
+        ]
       }
     },
     {
@@ -4144,7 +4401,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/готовить"
+        "url": "https://en.openrussian.org/ru/готовить",
+        "past": [
+          "гото́вил",
+          "гото́вила",
+          "гото́вило",
+          "гото́вили"
+        ]
       }
     },
     {
@@ -4268,7 +4531,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/предлагать"
+        "url": "https://en.openrussian.org/ru/предлагать",
+        "past": [
+          "предлага́л",
+          "предлага́ла",
+          "предлага́ло",
+          "предлага́ли"
+        ]
       }
     },
     {
@@ -4308,7 +4577,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/предложить"
+        "url": "https://en.openrussian.org/ru/предложить",
+        "past": [
+          "предложи́л",
+          "предложи́ла",
+          "предложи́ло",
+          "предложи́ли"
+        ]
       }
     },
     {
@@ -4348,7 +4623,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/провести"
+        "url": "https://en.openrussian.org/ru/провести",
+        "past": [
+          "провёл",
+          "провела́",
+          "провело́",
+          "провели́"
+        ]
       }
     },
     {
@@ -4388,7 +4669,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/проводить"
+        "url": "https://en.openrussian.org/ru/проводить",
+        "past": [
+          "проводи́л",
+          "проводи́ла",
+          "проводи́ло",
+          "проводи́ли"
+        ]
       }
     },
     {
@@ -4426,7 +4713,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/скачать"
+        "url": "https://en.openrussian.org/ru/скачать",
+        "past": [
+          "скача́л",
+          "скача́ла",
+          "скача́ло",
+          "скача́ли"
+        ]
       }
     },
     {
@@ -4461,7 +4754,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/советовать"
+        "url": "https://en.openrussian.org/ru/советовать",
+        "past": [
+          "сове́товал",
+          "сове́товала",
+          "сове́товало",
+          "сове́товали"
+        ]
       }
     },
     {
@@ -4501,7 +4800,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/посоветовать"
+        "url": "https://en.openrussian.org/ru/посоветовать",
+        "past": [
+          "посове́товал",
+          "посове́товала",
+          "посове́товало",
+          "посове́товали"
+        ]
       }
     },
     {
@@ -4583,7 +4888,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/встать"
+        "url": "https://en.openrussian.org/ru/встать",
+        "past": [
+          "вста́л",
+          "вста́ла",
+          "вста́ло",
+          "вста́ли"
+        ]
       }
     },
     {
@@ -4618,7 +4929,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/вставать"
+        "url": "https://en.openrussian.org/ru/вставать",
+        "past": [
+          "встава́л",
+          "встава́ла",
+          "встава́ло",
+          "встава́ли"
+        ]
       }
     },
     {
@@ -4651,7 +4968,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/выйти"
+        "url": "https://en.openrussian.org/ru/выйти",
+        "past": [
+          "вы́шел",
+          "вы́шла",
+          "вы́шло",
+          "вы́шли"
+        ]
       }
     },
     {
@@ -4710,7 +5033,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/завтракать"
+        "url": "https://en.openrussian.org/ru/завтракать",
+        "past": [
+          "за́втракал",
+          "за́втракала",
+          "за́втракало",
+          "за́втракали"
+        ]
       }
     },
     {
@@ -4750,7 +5079,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/позавтракать"
+        "url": "https://en.openrussian.org/ru/позавтракать",
+        "past": [
+          "поза́втракал",
+          "поза́втракала",
+          "поза́втракало",
+          "поза́втракали"
+        ]
       }
     },
     {
@@ -4832,7 +5167,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/найти"
+        "url": "https://en.openrussian.org/ru/найти",
+        "past": [
+          "нашёл",
+          "нашла́",
+          "нашло́",
+          "нашли́"
+        ]
       }
     },
     {
@@ -4867,7 +5208,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/одеваться"
+        "url": "https://en.openrussian.org/ru/одеваться",
+        "past": [
+          "одева́лся",
+          "одева́лась",
+          "одева́лось",
+          "одева́лись"
+        ]
       }
     },
     {
@@ -4902,7 +5249,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/одеться"
+        "url": "https://en.openrussian.org/ru/одеться",
+        "past": [
+          "оде́лся",
+          "оде́лась",
+          "оде́лось",
+          "оде́лись"
+        ]
       }
     },
     {
@@ -4997,7 +5350,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/побегать"
+        "url": "https://en.openrussian.org/ru/побегать",
+        "past": [
+          "побе́гал",
+          "побе́гала",
+          "побе́гало",
+          "побе́гали"
+        ]
       }
     },
     {
@@ -5121,7 +5480,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/получиться"
+        "url": "https://en.openrussian.org/ru/получиться",
+        "past": [
+          "получи́лся",
+          "получи́лась",
+          "получи́лось",
+          "получи́лись"
+        ]
       }
     },
     {
@@ -5161,7 +5526,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/почистить"
+        "url": "https://en.openrussian.org/ru/почистить",
+        "past": [
+          "почи́стил",
+          "почи́стила",
+          "почи́стило",
+          "почи́стили"
+        ]
       }
     },
     {
@@ -5238,7 +5609,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/светить"
+        "url": "https://en.openrussian.org/ru/светить",
+        "past": [
+          "свети́л",
+          "свети́ла",
+          "свети́ло",
+          "свети́ли"
+        ]
       }
     },
     {
@@ -5302,7 +5679,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/умываться"
+        "url": "https://en.openrussian.org/ru/умываться",
+        "past": [
+          "умыва́лся",
+          "умыва́лась",
+          "умыва́лось",
+          "умыва́лись"
+        ]
       }
     },
     {
@@ -5347,7 +5730,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/умыться"
+        "url": "https://en.openrussian.org/ru/умыться",
+        "past": [
+          "умы́лся",
+          "умы́лась",
+          "умы́лось",
+          "умы́лись"
+        ]
       }
     },
     {
@@ -5744,7 +6133,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/пообедать"
+        "url": "https://en.openrussian.org/ru/пообедать",
+        "past": [
+          "пообе́дал",
+          "пообе́дала",
+          "пообе́дало",
+          "пообе́дали"
+        ]
       }
     },
     {
@@ -5827,7 +6222,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/входить"
+        "url": "https://en.openrussian.org/ru/входить",
+        "past": [
+          "входи́л",
+          "входи́ла",
+          "входи́ло",
+          "входи́ли"
+        ]
       }
     },
     {
@@ -5862,7 +6263,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/войти"
+        "url": "https://en.openrussian.org/ru/войти",
+        "past": [
+          "вошёл",
+          "вошла́",
+          "вошло́",
+          "вошли́"
+        ]
       }
     },
     {
@@ -5897,7 +6304,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/дарить"
+        "url": "https://en.openrussian.org/ru/дарить",
+        "past": [
+          "дари́л",
+          "дари́ла",
+          "дари́ло",
+          "дари́ли"
+        ]
       }
     },
     {
@@ -5937,7 +6350,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/подарить"
+        "url": "https://en.openrussian.org/ru/подарить",
+        "past": [
+          "подари́л",
+          "подари́ла",
+          "подари́ло",
+          "подари́ли"
+        ]
       }
     },
     {
@@ -5972,7 +6391,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/желать"
+        "url": "https://en.openrussian.org/ru/желать",
+        "past": [
+          "жела́л",
+          "жела́ла",
+          "жела́ло",
+          "жела́ли"
+        ]
       }
     },
     {
@@ -6012,7 +6437,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/пожелать"
+        "url": "https://en.openrussian.org/ru/пожелать",
+        "past": [
+          "пожела́л",
+          "пожела́ла",
+          "пожела́ло",
+          "пожела́ли"
+        ]
       }
     },
     {
@@ -6064,7 +6495,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/общаться"
+        "url": "https://en.openrussian.org/ru/общаться",
+        "past": [
+          "обща́лся",
+          "обща́лась",
+          "обща́лось",
+          "обща́лись"
+        ]
       }
     },
     {
@@ -6142,7 +6579,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/поздравлять"
+        "url": "https://en.openrussian.org/ru/поздравлять",
+        "past": [
+          "поздравля́л",
+          "поздравля́ла",
+          "поздравля́ло",
+          "поздравля́ли"
+        ]
       }
     },
     {
@@ -6182,7 +6625,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/поздравить"
+        "url": "https://en.openrussian.org/ru/поздравить",
+        "past": [
+          "поздра́вил",
+          "поздра́вила",
+          "поздра́вило",
+          "поздра́вили"
+        ]
       }
     },
     {
@@ -6449,7 +6898,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/вернуться"
+        "url": "https://en.openrussian.org/ru/вернуться",
+        "past": [
+          "верну́лся",
+          "верну́лась",
+          "верну́лось",
+          "верну́лись"
+        ]
       }
     },
     {
@@ -6568,7 +7023,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/доехать"
+        "url": "https://en.openrussian.org/ru/доехать",
+        "past": [
+          "дое́хал",
+          "дое́хала",
+          "дое́хало",
+          "дое́хали"
+        ]
       }
     },
     {
@@ -6608,7 +7069,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/съесть"
+        "url": "https://en.openrussian.org/ru/съесть",
+        "past": [
+          "съе́л",
+          "съе́ла",
+          "съе́ло",
+          "съе́ли"
+        ]
       }
     },
     {
@@ -6881,7 +7348,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/поехать"
+        "url": "https://en.openrussian.org/ru/поехать",
+        "past": [
+          "пое́хал",
+          "пое́хала",
+          "пое́хало",
+          "пое́хали"
+        ]
       }
     },
     {
@@ -6935,7 +7408,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/понравиться"
+        "url": "https://en.openrussian.org/ru/понравиться",
+        "past": [
+          "понра́вился",
+          "понра́вилась",
+          "понра́вилось",
+          "понра́вились"
+        ]
       }
     },
     {
@@ -6973,7 +7452,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/проехать"
+        "url": "https://en.openrussian.org/ru/проехать",
+        "past": [
+          "прое́хал",
+          "прое́хала",
+          "прое́хало",
+          "прое́хали"
+        ]
       }
     },
     {
@@ -7021,7 +7506,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/сесть"
+        "url": "https://en.openrussian.org/ru/сесть",
+        "past": [
+          "се́л",
+          "се́ла",
+          "се́ло",
+          "се́ли"
+        ]
       }
     },
     {
@@ -7061,7 +7552,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/садиться"
+        "url": "https://en.openrussian.org/ru/садиться",
+        "past": [
+          "сади́лся",
+          "сади́лась",
+          "сади́лось",
+          "сади́лись"
+        ]
       }
     },
     {
@@ -7099,7 +7596,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/собираться"
+        "url": "https://en.openrussian.org/ru/собираться",
+        "past": [
+          "собира́лся",
+          "собира́лась",
+          "собира́лось",
+          "собира́лись"
+        ]
       }
     },
     {
@@ -7240,7 +7743,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/устроить"
+        "url": "https://en.openrussian.org/ru/устроить",
+        "past": [
+          "устро́ил",
+          "устро́ила",
+          "устро́ило",
+          "устро́или"
+        ]
       }
     },
     {
@@ -7275,7 +7784,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/устраивать"
+        "url": "https://en.openrussian.org/ru/устраивать",
+        "past": [
+          "устра́ивал",
+          "устра́ивала",
+          "устра́ивало",
+          "устра́ивали"
+        ]
       }
     },
     {
@@ -7354,7 +7869,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/опаздывать"
+        "url": "https://en.openrussian.org/ru/опаздывать",
+        "past": [
+          "опа́здывал",
+          "опа́здывала",
+          "опа́здывало",
+          "опа́здывали"
+        ]
       }
     },
     {
@@ -7389,7 +7910,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/опоздать"
+        "url": "https://en.openrussian.org/ru/опоздать",
+        "past": [
+          "опозда́л",
+          "опозда́ла",
+          "опозда́ло",
+          "опозда́ли"
+        ]
       }
     },
     {
@@ -7505,7 +8032,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/петь"
+        "url": "https://en.openrussian.org/ru/петь",
+        "past": [
+          "пе́л",
+          "пе́ла",
+          "пе́ло",
+          "пе́ли"
+        ]
       }
     },
     {
@@ -7545,7 +8078,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/нравиться"
+        "url": "https://en.openrussian.org/ru/нравиться",
+        "past": [
+          "нра́вился",
+          "нра́вилась",
+          "нра́вилось",
+          "нра́вились"
+        ]
       }
     },
     {
@@ -7855,7 +8394,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/принимать"
+        "url": "https://en.openrussian.org/ru/принимать",
+        "past": [
+          "принима́л",
+          "принима́ла",
+          "принима́ло",
+          "принима́ли"
+        ]
       }
     },
     {
@@ -7890,7 +8435,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/принять"
+        "url": "https://en.openrussian.org/ru/принять",
+        "past": [
+          "при́нял",
+          "приняла́",
+          "при́няло",
+          "при́няли"
+        ]
       }
     },
     {
@@ -8156,7 +8707,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/верить"
+        "url": "https://en.openrussian.org/ru/верить",
+        "past": [
+          "ве́рил",
+          "ве́рила",
+          "ве́рило",
+          "ве́рили"
+        ]
       }
     },
     {
@@ -8191,7 +8748,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/возразить"
+        "url": "https://en.openrussian.org/ru/возразить",
+        "past": [
+          "возрази́л",
+          "возрази́ла",
+          "возрази́ло",
+          "возрази́ли"
+        ]
       }
     },
     {
@@ -8226,7 +8789,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/возражать"
+        "url": "https://en.openrussian.org/ru/возражать",
+        "past": [
+          "возража́л",
+          "возража́ла",
+          "возража́ло",
+          "возража́ли"
+        ]
       }
     },
     {
@@ -8285,7 +8854,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/выбрать"
+        "url": "https://en.openrussian.org/ru/выбрать",
+        "past": [
+          "вы́брал",
+          "вы́брала",
+          "вы́брало",
+          "вы́брали"
+        ]
       }
     },
     {
@@ -8325,7 +8900,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/выбирать"
+        "url": "https://en.openrussian.org/ru/выбирать",
+        "past": [
+          "выбира́л",
+          "выбира́ла",
+          "выбира́ло",
+          "выбира́ли"
+        ]
       }
     },
     {
@@ -8532,7 +9113,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/начинать"
+        "url": "https://en.openrussian.org/ru/начинать",
+        "past": [
+          "начина́л",
+          "начина́ла",
+          "начина́ло",
+          "начина́ли"
+        ]
       }
     },
     {
@@ -8615,7 +9202,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/попадать"
+        "url": "https://en.openrussian.org/ru/попадать",
+        "past": [
+          "попада́л",
+          "попада́ла",
+          "попада́ло",
+          "попада́ли"
+        ]
       }
     },
     {
@@ -8655,7 +9248,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/построить"
+        "url": "https://en.openrussian.org/ru/построить",
+        "past": [
+          "постро́ил",
+          "постро́ила",
+          "постро́ило",
+          "постро́или"
+        ]
       }
     },
     {
@@ -8690,7 +9289,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/строить"
+        "url": "https://en.openrussian.org/ru/строить",
+        "past": [
+          "стро́ил",
+          "стро́ила",
+          "стро́ило",
+          "стро́или"
+        ]
       }
     },
     {
@@ -8849,7 +9454,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/слышать"
+        "url": "https://en.openrussian.org/ru/слышать",
+        "past": [
+          "слы́шал",
+          "слы́шала",
+          "слы́шало",
+          "слы́шали"
+        ]
       }
     },
     {
@@ -8889,7 +9500,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/услышать"
+        "url": "https://en.openrussian.org/ru/услышать",
+        "past": [
+          "услы́шал",
+          "услы́шала",
+          "услы́шало",
+          "услы́шали"
+        ]
       }
     },
     {
@@ -8972,7 +9589,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/называть"
+        "url": "https://en.openrussian.org/ru/называть",
+        "past": [
+          "называ́л",
+          "называ́ла",
+          "называ́ло",
+          "называ́ли"
+        ]
       }
     },
     {
@@ -9012,7 +9635,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/назвать"
+        "url": "https://en.openrussian.org/ru/назвать",
+        "past": [
+          "назва́л",
+          "назвала́",
+          "назва́ло",
+          "назва́ли"
+        ]
       }
     },
     {
@@ -9431,7 +10060,13 @@ window.DICT = {
         ],
         "tense": "present",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/купаться"
+        "url": "https://en.openrussian.org/ru/купаться",
+        "past": [
+          "купа́лся",
+          "купа́лась",
+          "купа́лось",
+          "купа́лись"
+        ]
       }
     },
     {
@@ -9468,7 +10103,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/начать"
+        "url": "https://en.openrussian.org/ru/начать",
+        "past": [
+          "на́чал",
+          "начала́",
+          "на́чало",
+          "на́чали"
+        ]
       }
     },
     {
@@ -9532,7 +10173,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/попасть"
+        "url": "https://en.openrussian.org/ru/попасть",
+        "past": [
+          "попа́л",
+          "попа́ла",
+          "попа́ло",
+          "попа́ли"
+        ]
       }
     },
     {
@@ -9603,7 +10250,13 @@ window.DICT = {
         ],
         "tense": "future",
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/состояться"
+        "url": "https://en.openrussian.org/ru/состояться",
+        "past": [
+          "состоя́лся",
+          "состоя́лась",
+          "состоя́лось",
+          "состоя́лись"
+        ]
       }
     },
     {
@@ -16830,7 +17483,23 @@ window.DICT = {
           "ви́дят"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/видеть"
+        "url": "https://en.openrussian.org/ru/видеть",
+        "past": [
+          "ви́дел",
+          "ви́дела",
+          "ви́дело",
+          "ви́дели"
+        ],
+        "relatedPast": {
+          "lemma": "уви́деть",
+          "forms": [
+            "уви́дел",
+            "уви́дела",
+            "уви́дело",
+            "уви́дели"
+          ],
+          "url": "https://en.openrussian.org/ru/увидеть"
+        }
       }
     },
     {
@@ -16872,7 +17541,13 @@ window.DICT = {
           "вися́т"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/висеть"
+        "url": "https://en.openrussian.org/ru/висеть",
+        "past": [
+          "висе́л",
+          "висе́ла",
+          "висе́ло",
+          "висе́ли"
+        ]
       }
     },
     {
@@ -16921,7 +17596,23 @@ window.DICT = {
           "гуля́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/гулять"
+        "url": "https://en.openrussian.org/ru/гулять",
+        "past": [
+          "гуля́л",
+          "гуля́ла",
+          "гуля́ло",
+          "гуля́ли"
+        ],
+        "relatedPast": {
+          "lemma": "погуля́ть",
+          "forms": [
+            "погуля́л",
+            "погуля́ла",
+            "погуля́ло",
+            "погуля́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/погулять"
+        }
       }
     },
     {
@@ -16970,7 +17661,23 @@ window.DICT = {
           "де́лают"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/делать"
+        "url": "https://en.openrussian.org/ru/делать",
+        "past": [
+          "де́лал",
+          "де́лала",
+          "де́лало",
+          "де́лали"
+        ],
+        "relatedPast": {
+          "lemma": "сде́лать",
+          "forms": [
+            "сде́лал",
+            "сде́лала",
+            "сде́лало",
+            "сде́лали"
+          ],
+          "url": "https://en.openrussian.org/ru/сделать"
+        }
       }
     },
     {
@@ -17014,7 +17721,13 @@ window.DICT = {
           "е́дут"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/ехать"
+        "url": "https://en.openrussian.org/ru/ехать",
+        "past": [
+          "е́хал",
+          "е́хала",
+          "е́хало",
+          "е́хали"
+        ]
       }
     },
     {
@@ -17056,7 +17769,13 @@ window.DICT = {
           "е́здят"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/ездить"
+        "url": "https://en.openrussian.org/ru/ездить",
+        "past": [
+          "е́здил",
+          "е́здила",
+          "е́здило",
+          "е́здили"
+        ]
       }
     },
     {
@@ -17109,7 +17828,24 @@ window.DICT = {
           "занима́ются"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/заниматься"
+        "url": "https://en.openrussian.org/ru/заниматься",
+        "past": [
+          "занима́лся",
+          "занима́лась",
+          "занима́лось",
+          "занима́лись"
+        ],
+        "relatedPast": {
+          "lemma": "заня́ться",
+          "forms": [
+            "занялся́",
+            "заняла́сь",
+            "заняло́сь",
+            "заняли́сь"
+          ],
+          "url": "https://en.openrussian.org/ru/заняться",
+          "note": "此处列常见的重音位置；部分规范词典也收录 за́нялся 等变体。"
+        }
       }
     },
     {
@@ -17158,7 +17894,23 @@ window.DICT = {
           "занима́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/занимать"
+        "url": "https://en.openrussian.org/ru/занимать",
+        "past": [
+          "занима́л",
+          "занима́ла",
+          "занима́ло",
+          "занима́ли"
+        ],
+        "relatedPast": {
+          "lemma": "заня́ть",
+          "forms": [
+            "за́нял",
+            "заняла́",
+            "за́няло",
+            "за́няли"
+          ],
+          "url": "https://en.openrussian.org/ru/занять"
+        }
       }
     },
     {
@@ -17203,7 +17955,23 @@ window.DICT = {
           "зна́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/знать"
+        "url": "https://en.openrussian.org/ru/знать",
+        "past": [
+          "зна́л",
+          "зна́ла",
+          "зна́ло",
+          "зна́ли"
+        ],
+        "relatedPast": {
+          "lemma": "узна́ть",
+          "forms": [
+            "узна́л",
+            "узна́ла",
+            "узна́ло",
+            "узна́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/узнать"
+        }
       }
     },
     {
@@ -17253,7 +18021,23 @@ window.DICT = {
           "игра́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/играть"
+        "url": "https://en.openrussian.org/ru/играть",
+        "past": [
+          "игра́л",
+          "игра́ла",
+          "игра́ло",
+          "игра́ли"
+        ],
+        "relatedPast": {
+          "lemma": "поигра́ть",
+          "forms": [
+            "поигра́л",
+            "поигра́ла",
+            "поигра́ло",
+            "поигра́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/поиграть"
+        }
       }
     },
     {
@@ -17297,7 +18081,13 @@ window.DICT = {
           "иду́т"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/идти"
+        "url": "https://en.openrussian.org/ru/идти",
+        "past": [
+          "шёл",
+          "шла́",
+          "шло́",
+          "шли́"
+        ]
       }
     },
     {
@@ -17346,7 +18136,23 @@ window.DICT = {
           "изуча́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/изучать"
+        "url": "https://en.openrussian.org/ru/изучать",
+        "past": [
+          "изуча́л",
+          "изуча́ла",
+          "изуча́ло",
+          "изуча́ли"
+        ],
+        "relatedPast": {
+          "lemma": "изучи́ть",
+          "forms": [
+            "изучи́л",
+            "изучи́ла",
+            "изучи́ло",
+            "изучи́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/изучить"
+        }
       }
     },
     {
@@ -17388,7 +18194,13 @@ window.DICT = {
           "име́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/иметь"
+        "url": "https://en.openrussian.org/ru/иметь",
+        "past": [
+          "име́л",
+          "име́ла",
+          "име́ло",
+          "име́ли"
+        ]
       }
     },
     {
@@ -17437,7 +18249,23 @@ window.DICT = {
           "исправля́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/исправлять"
+        "url": "https://en.openrussian.org/ru/исправлять",
+        "past": [
+          "исправля́л",
+          "исправля́ла",
+          "исправля́ло",
+          "исправля́ли"
+        ],
+        "relatedPast": {
+          "lemma": "испра́вить",
+          "forms": [
+            "испра́вил",
+            "испра́вила",
+            "испра́вило",
+            "испра́вили"
+          ],
+          "url": "https://en.openrussian.org/ru/исправить"
+        }
       }
     },
     {
@@ -17487,7 +18315,23 @@ window.DICT = {
           "лю́бят"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/любить"
+        "url": "https://en.openrussian.org/ru/любить",
+        "past": [
+          "люби́л",
+          "люби́ла",
+          "люби́ло",
+          "люби́ли"
+        ],
+        "relatedPast": {
+          "lemma": "полюби́ть",
+          "forms": [
+            "полюби́л",
+            "полюби́ла",
+            "полюби́ло",
+            "полюби́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/полюбить"
+        }
       }
     },
     {
@@ -17530,7 +18374,23 @@ window.DICT = {
           "мо́гут"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/мочь"
+        "url": "https://en.openrussian.org/ru/мочь",
+        "past": [
+          "мо́г",
+          "могла́",
+          "могло́",
+          "могли́"
+        ],
+        "relatedPast": {
+          "lemma": "смо́чь",
+          "forms": [
+            "смо́г",
+            "смогла́",
+            "смогло́",
+            "смогли́"
+          ],
+          "url": "https://en.openrussian.org/ru/смочь"
+        }
       }
     },
     {
@@ -17584,7 +18444,23 @@ window.DICT = {
           "начина́ются"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/начинаться"
+        "url": "https://en.openrussian.org/ru/начинаться",
+        "past": [
+          "начина́лся",
+          "начина́лась",
+          "начина́лось",
+          "начина́лись"
+        ],
+        "relatedPast": {
+          "lemma": "нача́ться",
+          "forms": [
+            "начался́",
+            "начала́сь",
+            "начало́сь",
+            "начали́сь"
+          ],
+          "url": "https://en.openrussian.org/ru/начаться"
+        }
       }
     },
     {
@@ -17633,7 +18509,13 @@ window.DICT = {
           "обе́дают"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/обедать"
+        "url": "https://en.openrussian.org/ru/обедать",
+        "past": [
+          "обе́дал",
+          "обе́дала",
+          "обе́дало",
+          "обе́дали"
+        ]
       },
       "units": [
         "15",
@@ -17686,7 +18568,23 @@ window.DICT = {
           "объясня́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/объяснять"
+        "url": "https://en.openrussian.org/ru/объяснять",
+        "past": [
+          "объясня́л",
+          "объясня́ла",
+          "объясня́ло",
+          "объясня́ли"
+        ],
+        "relatedPast": {
+          "lemma": "объясни́ть",
+          "forms": [
+            "объясни́л",
+            "объясни́ла",
+            "объясни́ло",
+            "объясни́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/объяснить"
+        }
       }
     },
     {
@@ -17735,7 +18633,23 @@ window.DICT = {
           "отвеча́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/отвечать"
+        "url": "https://en.openrussian.org/ru/отвечать",
+        "past": [
+          "отвеча́л",
+          "отвеча́ла",
+          "отвеча́ло",
+          "отвеча́ли"
+        ],
+        "relatedPast": {
+          "lemma": "отве́тить",
+          "forms": [
+            "отве́тил",
+            "отве́тила",
+            "отве́тило",
+            "отве́тили"
+          ],
+          "url": "https://en.openrussian.org/ru/ответить"
+        }
       }
     },
     {
@@ -17784,7 +18698,23 @@ window.DICT = {
           "отдыха́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/отдыхать"
+        "url": "https://en.openrussian.org/ru/отдыхать",
+        "past": [
+          "отдыха́л",
+          "отдыха́ла",
+          "отдыха́ло",
+          "отдыха́ли"
+        ],
+        "relatedPast": {
+          "lemma": "отдохну́ть",
+          "forms": [
+            "отдохну́л",
+            "отдохну́ла",
+            "отдохну́ло",
+            "отдохну́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/отдохнуть"
+        }
       }
     },
     {
@@ -17833,7 +18763,23 @@ window.DICT = {
           "перево́дят"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/переводить"
+        "url": "https://en.openrussian.org/ru/переводить",
+        "past": [
+          "переводи́л",
+          "переводи́ла",
+          "переводи́ло",
+          "переводи́ли"
+        ],
+        "relatedPast": {
+          "lemma": "перевести́",
+          "forms": [
+            "перевёл",
+            "перевела́",
+            "перевело́",
+            "перевели́"
+          ],
+          "url": "https://en.openrussian.org/ru/перевести"
+        }
       }
     },
     {
@@ -17882,7 +18828,23 @@ window.DICT = {
           "повторя́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/повторять"
+        "url": "https://en.openrussian.org/ru/повторять",
+        "past": [
+          "повторя́л",
+          "повторя́ла",
+          "повторя́ло",
+          "повторя́ли"
+        ],
+        "relatedPast": {
+          "lemma": "повтори́ть",
+          "forms": [
+            "повтори́л",
+            "повтори́ла",
+            "повтори́ло",
+            "повтори́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/повторить"
+        }
       }
     },
     {
@@ -17931,7 +18893,13 @@ window.DICT = {
           "понима́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/понимать"
+        "url": "https://en.openrussian.org/ru/понимать",
+        "past": [
+          "понима́л",
+          "понима́ла",
+          "понима́ло",
+          "понима́ли"
+        ]
       },
       "units": [
         "14",
@@ -17990,7 +18958,23 @@ window.DICT = {
           "смо́трят"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/смотреть"
+        "url": "https://en.openrussian.org/ru/смотреть",
+        "past": [
+          "смотре́л",
+          "смотре́ла",
+          "смотре́ло",
+          "смотре́ли"
+        ],
+        "relatedPast": {
+          "lemma": "посмотре́ть",
+          "forms": [
+            "посмотре́л",
+            "посмотре́ла",
+            "посмотре́ло",
+            "посмотре́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/посмотреть"
+        }
       }
     },
     {
@@ -18039,7 +19023,23 @@ window.DICT = {
           "поступа́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/поступать"
+        "url": "https://en.openrussian.org/ru/поступать",
+        "past": [
+          "поступа́л",
+          "поступа́ла",
+          "поступа́ло",
+          "поступа́ли"
+        ],
+        "relatedPast": {
+          "lemma": "поступи́ть",
+          "forms": [
+            "поступи́л",
+            "поступи́ла",
+            "поступи́ло",
+            "поступи́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/поступить"
+        }
       }
     },
     {
@@ -18102,7 +19102,23 @@ window.DICT = {
           "приглаша́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/приглашать"
+        "url": "https://en.openrussian.org/ru/приглашать",
+        "past": [
+          "приглаша́л",
+          "приглаша́ла",
+          "приглаша́ло",
+          "приглаша́ли"
+        ],
+        "relatedPast": {
+          "lemma": "пригласи́ть",
+          "forms": [
+            "пригласи́л",
+            "пригласи́ла",
+            "пригласи́ло",
+            "пригласи́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/пригласить"
+        }
       }
     },
     {
@@ -18151,7 +19167,23 @@ window.DICT = {
           "приезжа́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/приезжать"
+        "url": "https://en.openrussian.org/ru/приезжать",
+        "past": [
+          "приезжа́л",
+          "приезжа́ла",
+          "приезжа́ло",
+          "приезжа́ли"
+        ],
+        "relatedPast": {
+          "lemma": "прие́хать",
+          "forms": [
+            "прие́хал",
+            "прие́хала",
+            "прие́хало",
+            "прие́хали"
+          ],
+          "url": "https://en.openrussian.org/ru/приехать"
+        }
       }
     },
     {
@@ -18210,7 +19242,13 @@ window.DICT = {
           "прихо́дят"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/приходить"
+        "url": "https://en.openrussian.org/ru/приходить",
+        "past": [
+          "приходи́л",
+          "приходи́ла",
+          "приходи́ло",
+          "приходи́ли"
+        ]
       },
       "units": [
         "14",
@@ -18264,7 +19302,23 @@ window.DICT = {
           "проверя́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/проверять"
+        "url": "https://en.openrussian.org/ru/проверять",
+        "past": [
+          "проверя́л",
+          "проверя́ла",
+          "проверя́ло",
+          "проверя́ли"
+        ],
+        "relatedPast": {
+          "lemma": "прове́рить",
+          "forms": [
+            "прове́рил",
+            "прове́рила",
+            "прове́рило",
+            "прове́рили"
+          ],
+          "url": "https://en.openrussian.org/ru/проверить"
+        }
       }
     },
     {
@@ -18313,7 +19367,23 @@ window.DICT = {
           "про́сят"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/просить"
+        "url": "https://en.openrussian.org/ru/просить",
+        "past": [
+          "проси́л",
+          "проси́ла",
+          "проси́ло",
+          "проси́ли"
+        ],
+        "relatedPast": {
+          "lemma": "попроси́ть",
+          "forms": [
+            "попроси́л",
+            "попроси́ла",
+            "попроси́ло",
+            "попроси́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/попросить"
+        }
       }
     },
     {
@@ -18362,7 +19432,23 @@ window.DICT = {
           "проща́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/прощать"
+        "url": "https://en.openrussian.org/ru/прощать",
+        "past": [
+          "проща́л",
+          "проща́ла",
+          "проща́ло",
+          "проща́ли"
+        ],
+        "relatedPast": {
+          "lemma": "прости́ть",
+          "forms": [
+            "прости́л",
+            "прости́ла",
+            "прости́ло",
+            "прости́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/простить"
+        }
       }
     },
     {
@@ -18411,7 +19497,23 @@ window.DICT = {
           "прохо́дят"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/проходить"
+        "url": "https://en.openrussian.org/ru/проходить",
+        "past": [
+          "проходи́л",
+          "проходи́ла",
+          "проходи́ло",
+          "проходи́ли"
+        ],
+        "relatedPast": {
+          "lemma": "пройти́",
+          "forms": [
+            "прошёл",
+            "прошла́",
+            "прошло́",
+            "прошли́"
+          ],
+          "url": "https://en.openrussian.org/ru/пройти"
+        }
       }
     },
     {
@@ -18460,7 +19562,23 @@ window.DICT = {
           "расска́зывают"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/рассказывать"
+        "url": "https://en.openrussian.org/ru/рассказывать",
+        "past": [
+          "расска́зывал",
+          "расска́зывала",
+          "расска́зывало",
+          "расска́зывали"
+        ],
+        "relatedPast": {
+          "lemma": "рассказа́ть",
+          "forms": [
+            "рассказа́л",
+            "рассказа́ла",
+            "рассказа́ло",
+            "рассказа́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/рассказать"
+        }
       }
     },
     {
@@ -18509,7 +19627,23 @@ window.DICT = {
           "сидя́т"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/сидеть"
+        "url": "https://en.openrussian.org/ru/сидеть",
+        "past": [
+          "сиде́л",
+          "сиде́ла",
+          "сиде́ло",
+          "сиде́ли"
+        ],
+        "relatedPast": {
+          "lemma": "посиде́ть",
+          "forms": [
+            "посиде́л",
+            "посиде́ла",
+            "посиде́ло",
+            "посиде́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/посидеть"
+        }
       }
     },
     {
@@ -18558,7 +19692,23 @@ window.DICT = {
           "слу́шают"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/слушать"
+        "url": "https://en.openrussian.org/ru/слушать",
+        "past": [
+          "слу́шал",
+          "слу́шала",
+          "слу́шало",
+          "слу́шали"
+        ],
+        "relatedPast": {
+          "lemma": "послу́шать",
+          "forms": [
+            "послу́шал",
+            "послу́шала",
+            "послу́шало",
+            "послу́шали"
+          ],
+          "url": "https://en.openrussian.org/ru/послушать"
+        }
       }
     },
     {
@@ -18607,7 +19757,23 @@ window.DICT = {
           "спра́шивают"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/спрашивать"
+        "url": "https://en.openrussian.org/ru/спрашивать",
+        "past": [
+          "спра́шивал",
+          "спра́шивала",
+          "спра́шивало",
+          "спра́шивали"
+        ],
+        "relatedPast": {
+          "lemma": "спроси́ть",
+          "forms": [
+            "спроси́л",
+            "спроси́ла",
+            "спроси́ло",
+            "спроси́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/спросить"
+        }
       }
     },
     {
@@ -18661,7 +19827,23 @@ window.DICT = {
           "стара́ются"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/стараться"
+        "url": "https://en.openrussian.org/ru/стараться",
+        "past": [
+          "стара́лся",
+          "стара́лась",
+          "стара́лось",
+          "стара́лись"
+        ],
+        "relatedPast": {
+          "lemma": "постара́ться",
+          "forms": [
+            "постара́лся",
+            "постара́лась",
+            "постара́лось",
+            "постара́лись"
+          ],
+          "url": "https://en.openrussian.org/ru/постараться"
+        }
       }
     },
     {
@@ -18703,7 +19885,13 @@ window.DICT = {
           "сто́ят"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/стоить"
+        "url": "https://en.openrussian.org/ru/стоить",
+        "past": [
+          "сто́ил",
+          "сто́ила",
+          "сто́ило",
+          "сто́или"
+        ]
       }
     },
     {
@@ -18752,7 +19940,23 @@ window.DICT = {
           "стоя́т"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/стоять"
+        "url": "https://en.openrussian.org/ru/стоять",
+        "past": [
+          "стоя́л",
+          "стоя́ла",
+          "стоя́ло",
+          "стоя́ли"
+        ],
+        "relatedPast": {
+          "lemma": "постоя́ть",
+          "forms": [
+            "постоя́л",
+            "постоя́ла",
+            "постоя́ло",
+            "постоя́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/постоять"
+        }
       }
     },
     {
@@ -18796,7 +20000,23 @@ window.DICT = {
           "хотя́т"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/хотеть"
+        "url": "https://en.openrussian.org/ru/хотеть",
+        "past": [
+          "хоте́л",
+          "хоте́ла",
+          "хоте́ло",
+          "хоте́ли"
+        ],
+        "relatedPast": {
+          "lemma": "захоте́ть",
+          "forms": [
+            "захоте́л",
+            "захоте́ла",
+            "захоте́ло",
+            "захоте́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/захотеть"
+        }
       }
     },
     {
@@ -18845,7 +20065,23 @@ window.DICT = {
           "извиня́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/извинять"
+        "url": "https://en.openrussian.org/ru/извинять",
+        "past": [
+          "извиня́л",
+          "извиня́ла",
+          "извиня́ло",
+          "извиня́ли"
+        ],
+        "relatedPast": {
+          "lemma": "извини́ть",
+          "forms": [
+            "извини́л",
+            "извини́ла",
+            "извини́ло",
+            "извини́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/извинить"
+        }
       }
     },
     {
@@ -18894,7 +20130,23 @@ window.DICT = {
           "выполня́ют"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/выполнять"
+        "url": "https://en.openrussian.org/ru/выполнять",
+        "past": [
+          "выполня́л",
+          "выполня́ла",
+          "выполня́ло",
+          "выполня́ли"
+        ],
+        "relatedPast": {
+          "lemma": "вы́полнить",
+          "forms": [
+            "вы́полнил",
+            "вы́полнила",
+            "вы́полнило",
+            "вы́полнили"
+          ],
+          "url": "https://en.openrussian.org/ru/выполнить"
+        }
       }
     },
     {
@@ -18938,7 +20190,24 @@ window.DICT = {
           "даду́т"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/дать"
+        "url": "https://en.openrussian.org/ru/дать",
+        "past": [
+          "да́л",
+          "дала́",
+          "да́ло",
+          "да́ли"
+        ],
+        "pastNote": "中性另有 дало́ 的读法。",
+        "relatedPast": {
+          "lemma": "дава́ть",
+          "forms": [
+            "дава́л",
+            "дава́ла",
+            "дава́ло",
+            "дава́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/давать"
+        }
       }
     },
     {
@@ -18983,7 +20252,13 @@ window.DICT = {
           "едя́т"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/есть"
+        "url": "https://en.openrussian.org/ru/есть",
+        "past": [
+          "е́л",
+          "е́ла",
+          "е́ло",
+          "е́ли"
+        ]
       },
       "units": [
         "16",
@@ -19036,7 +20311,23 @@ window.DICT = {
           "лежа́т"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/лежать"
+        "url": "https://en.openrussian.org/ru/лежать",
+        "past": [
+          "лежа́л",
+          "лежа́ла",
+          "лежа́ло",
+          "лежа́ли"
+        ],
+        "relatedPast": {
+          "lemma": "полежа́ть",
+          "forms": [
+            "полежа́л",
+            "полежа́ла",
+            "полежа́ло",
+            "полежа́ли"
+          ],
+          "url": "https://en.openrussian.org/ru/полежать"
+        }
       }
     },
     {
@@ -19084,7 +20375,13 @@ window.DICT = {
           "чи́стят"
         ],
         "source": "OpenRussian",
-        "url": "https://en.openrussian.org/ru/чистить"
+        "url": "https://en.openrussian.org/ru/чистить",
+        "past": [
+          "чи́стил",
+          "чи́стила",
+          "чи́стило",
+          "чи́стили"
+        ]
       },
       "units": [
         "15",
@@ -27652,7 +28949,8 @@ window.DICT = {
     }
     if (!state.q) return true;
     const q = state.q;
-    const hay = [w.w, w.cn, w.aspect, w.grammar, w.note, w.verbUsage?.pattern,
+    const pastText = [...(w.conjugation?.past || []), w.conjugation?.relatedPast?.lemma || "", ...(w.conjugation?.relatedPast?.forms || [])].join(" ");
+    const hay = [w.w, w.cn, w.aspect, w.grammar, w.note, w.verbUsage?.pattern, pastText, pastText.replace(/ё/g, "е"),
       w.verbUsage?.example, w.conjugation?.forms?.join(" "), w.declension?.singular?.join(" "), w.declension?.plural?.join(" "),
       (w.parts || []).map((p) => p.t + " " + p.m).join(" ")].join(" ");
     return norm(hay).includes(q) || norm(w.w).includes(q);
@@ -27879,19 +29177,31 @@ window.DICT = {
 
   const PERSON_LABELS = ["я", "ты", "он / она / оно", "мы", "вы", "они"];
 
+  const PAST_LABELS = ["阳性 · он", "阴性 · она", "中性 · оно", "复数 · они"];
+
   function conjugationPanel(conjugation) {
     if (!conjugation) return "";
     const tense = conjugation.tense === "future" ? "简单将来时" : "现在时";
     const rows = PERSON_LABELS.map((person, index) =>
       `<tr><th scope="row" lang="ru">${person}</th><td lang="ru">${showStress(conjugation.forms[index])}</td></tr>`
     ).join("");
+    const related = conjugation.relatedPast;
+    const pastRows = conjugation.past ? PAST_LABELS.map((label, index) =>
+      `<tr><th scope="row">${label}</th><td lang="ru">${showStress(conjugation.past[index])}</td>${related ? `<td lang="ru">${showStress(related.forms[index])}</td>` : ""}</tr>`
+    ).join("") : "";
     return `<details class="declension-panel conjugation-panel">
-      <summary>六个人称变位 · ${tense}</summary>
+      <summary>六个人称变位 · ${tense}${conjugation.past ? " · 过去式" : ""}</summary>
       <div class="declension-table" tabindex="0" role="region" aria-label="动词人称变位表">
         <table><thead><tr><th scope="col">人称</th><th scope="col">${tense}</th></tr></thead>
         <tbody>${rows}</tbody></table>
       </div>
-      <p class="declension-source">词形核对：<a href="${esc(conjugation.url)}" target="_blank" rel="noopener">${esc(conjugation.source)}</a>。ё 本身表示重读。</p>
+      ${pastRows ? `<div class="declension-table past-table" tabindex="0" role="region" aria-label="动词过去式表">
+        <table><thead><tr><th scope="col">性 / 数</th><th scope="col">过去式</th>${related ? `<th scope="col" lang="ru"><a href="${esc(related.url)}" target="_blank" rel="noopener">${showStress(related.lemma)}</a></th>` : ""}</tr></thead>
+        <tbody>${pastRows}</tbody></table>
+      </div>
+      ${conjugation.pastNote ? `<p class="declension-source">${esc(conjugation.pastNote)}</p>` : ""}
+      ${related?.note ? `<p class="declension-source">${showStress(related.lemma)}：${esc(related.note)}</p>` : ""}` : ""}
+      <p class="declension-source">词形核对：<a href="${esc(conjugation.url)}" target="_blank" rel="noopener">${esc(conjugation.source)}</a>。ё 本身表示重读。${pastRows ? ` 过去式数据：<a href="https://github.com/Badestrand/russian-dictionary" target="_blank" rel="noopener">OpenRussian 开放词典</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>，已规范重音）。` : ""}</p>
     </details>`;
   }
 
@@ -28076,7 +29386,7 @@ window.DICT = {
   let previous;
   let group = "all";
   let mode = "普通背词";
-  const modes = ["普通背词","中文回想","听音辨词","拼写","重音","名词变格","动词变位","支配格","词根联想","例句填空"];
+  const modes = ["普通背词","中文回想","听音辨词","拼写","重音","名词变格","动词变位","动词过去式","支配格","词根联想","例句填空"];
   const difficult = key => review.get(key)?.misses >= 3;
   function pool() {
     return deck.filter(({key,word}) => {
@@ -28086,6 +29396,7 @@ window.DICT = {
       switch (mode) {
         case "名词变格": return !!word.declension?.singular?.some(Boolean);
         case "动词变位": return !!word.conjugation;
+        case "动词过去式": return !!word.conjugation?.past?.every(Boolean);
         case "支配格": return !!word.verbUsage?.pattern;
         case "词根联想": return !!word.parts?.some(p=>p.k==="r");
         case "例句填空": return !!sentenceTask(word);
@@ -28119,6 +29430,10 @@ window.DICT = {
       case "动词变位": {
         const i = pick([0,1,2,3,4,5]);
         return [lemma+" · "+PERSON_LABELS[i],word.conjugation.forms[i]];
+      }
+      case "动词过去式": {
+        const i = pick([0,1,2,3]);
+        return [lemma+" · 过去式 · "+PAST_LABELS[i],word.conjugation.past[i]];
       }
       case "支配格": return [lemma,usage.pattern];
       case "词根联想": return [lemma,word.parts.filter(p=>p.k==="r").map(p=>p.t).join(" / ")];
