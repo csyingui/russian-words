@@ -227,6 +227,12 @@ body.focus .top {padding:0}
 progress::-webkit-progress-bar {background:#493441}
 progress::-webkit-progress-value {background:var(--p)}
 .surface button,.file,.tools button,#answer {cursor:pointer;border:0;padding:10px 14px;background:#382633;border-radius:14px;font:inherit;color:var(--p)}
+.surface.recite-entry {display:flex;align-items:center;gap:15px;padding:17px 20px;border:1px solid #523247;background:linear-gradient(112deg,#311e2b,#231820);transition:border-color .2s}
+.recite-entry:hover,.recite-entry:focus-visible {border-color:var(--p)}
+.recite-entry .recite-symbol {display:grid;place-items:center;background:#52283d;color:var(--p);border-radius:16px;width:46px;height:46px;flex-shrink:0}
+.recite-entry b {font-size:18px;display:block}
+.recite-entry small {display:block;font-size:13px;color:var(--muted);margin-top:1px}
+.recite-entry>svg {margin-left:auto;color:var(--p);flex-shrink:0}
 .surface .begin {background:var(--p);color:#26171f;font-weight:650;width:100%;padding:14px}
 .surface label:not(.file) {display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .surface select {background:#171519;color:var(--ink);padding:10px;border:1px solid var(--line);border-radius:10px;max-width:76%;font-size:16px}
@@ -35069,6 +35075,11 @@ window.DICT = {
       <progress max="${goal}" value="${count}"></progress>
       <p>到期 ${due} 词　·　待学 ${deck.length-review.size} 词</p>
       <button class="begin" data-start>${due?"优先复习":"开始背词"}</button></div>
+      <a class="surface recite-entry" href="../recite/">
+        <span class="recite-symbol"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="8.5" y="2" width="7" height="13" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg></span>
+        <span><b>背课文</b><small>第 10–15 课 · 期末口语</small></span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
       <div class="surface settings"><label>词库<select id="group">${choose(options,group)}</select></label>
       <label>练习<select id="mode">${choose(modes.map(m=>[m,m]),mode)}</select></label>
       <button data-start>开始练习 · ${pool().length} 词</button></div>

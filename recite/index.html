@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; media-src blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120f13">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="背课文">
+<meta name="format-detection" content="telephone=no">
+<title>背课文 · 期末口语</title>
+<link rel="icon" href="../dictionary-192.png">
+<link rel="apple-touch-icon" href="../dictionary-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./main.mjs"></script>
+</head>
+<body>
+<div id="app">
+  <header id="top"></header>
+  <main id="content"><p class="loading" role="status">正在打开课文…</p></main>
+  <div id="dock"></div>
+</div>
+<div id="toast" aria-live="polite" role="status" hidden></div>
+<dialog id="sheet"></dialog>
+<input type="file" id="book" hidden aria-label="选择个人课文包">
+<input type="file" id="recordFile" hidden aria-label="选择本机背诵录音" accept="audio/*,.m4a,.wav,.mp3,.ogg,.webm,.aac,.mp4">
+<audio id="sound" playsinline preload="auto"></audio>
+<noscript>请在启用了 JavaScript 的 Safari 或 Chrome 中打开。</noscript>
+</body>
+</html>
