@@ -223,10 +223,12 @@ bookInput.onchange=async()=>{
   importing=true;
   content.innerHTML='<section class="live"><div class="spin"></div><h2 role="status">正在本机核对课文包</h2></section>';
   try{
-    const {bytes,pack}=await readSelectedPack(file);
+    const previous=s.pack;
+    const {bytes,pack}=await readSelectedPack(file,previous);
     try{await savePack(bytes);s.local=true}catch{s.local=false}
     s.pack=pack;render(true);
-    if(s.local)toast("已导入 6 篇课文和女声朗读");
+    if(previous&&pack.narration>previous.narration&&s.local)toast("已换成自然女声，练习进度已保留");
+    else if(s.local)toast("已导入 6 篇课文和女声朗读");
   }catch(e){
     if(s.pack){render(true);toast(e.message||"导入失败，原课文仍可使用。")}
     else content.innerHTML=ui.emptyLibrary(e.message||"未能打开文件。");

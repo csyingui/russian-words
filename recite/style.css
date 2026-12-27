@@ -69,6 +69,7 @@ main{padding:6px 20px calc(var(--bottom) + 25px);min-height:calc(100svh - var(--
 .import-box p{font-size:14px;margin:14px 0 0}
 .import-box strong{color:var(--pink);font-weight:550}
 .library{padding-top:14px}
+.upgrade-hint{font-size:13px;color:var(--sub);line-height:1.5;margin:-4px 0 12px}
 .library .kicker{display:block;margin-bottom:3px}
 .counter{display:block;font-size:13px;color:var(--sub);align-self:flex-end;margin-bottom:5px}
 .counter b{color:var(--pink);font-size:17px}

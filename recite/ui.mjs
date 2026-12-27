@@ -81,7 +81,10 @@ export function library(pack,progress,local){
       <h2>${esc(top.items[0].zh)}</h2>
       <div class="row">${el("read:"+top.n,last?"继续听读":"听课文","primary","play")}${el("recite:"+top.n,"整篇背诵","secondary","mic")}</div>
     </section>
-    <div class="section-head"><h2>全部课文</h2><span class="muted">6 篇</span></div>
+    <div class="section-head"><h2>全部课文</h2>
+      ${pack.narration>=2?'<span class="muted">自然女声 · 6 篇</span>':el("import","更新女声","link","folder")}
+    </div>
+    ${pack.narration>=2?"":'<p class="upgrade-hint">选新版连听 MP3 或完整课文包，保留当前进度。</p>'}
     <div class="lessons">${pack.lessons.map(l=>{
       const history=progress.lessons[l.n],need=history?.needs?.length||0;
       return `<button class="lesson" data-act="read:${l.n}">

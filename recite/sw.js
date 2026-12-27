@@ -1,7 +1,7 @@
 "use strict";
 const scope=self.registration.scope;
 const prefix="oral-ui:"+scope+":";
-const current=prefix+"2026-12-27.2";
+const current=prefix+"2026-12-27.3";
 // Only static application files are cacheable. Course data and takes are never requests.
 const staticFiles=["index.html","style.css","manifest.webmanifest","main.mjs","ui.mjs","pack.mjs","trusted.mjs","capture.mjs","signal.mjs","judge.mjs","model.mjs","align.mjs","ort.mjs","ort-wasm-simd-threaded.mjs","NOTICES.txt","../dictionary-192.png","../dictionary-512.png"];
 const allowed=new Set(staticFiles.map(f=>new URL(f,scope).href));
