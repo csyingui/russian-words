@@ -226,21 +226,45 @@ export function fitWord(w,P,frames){
   return {vs,fit,chosen,from:spans[0].from,to:spans.at(-1).to};
 }
 
-function accentCheck(w,P,length){
+function scoreAccents(lines,P,length){
+  const words=lines.flatMap(l=>l.words);
+  const fits=words.map(w=>w.link&&w.link.q>=.6&&w.syllables.length?fitWord(w,P,length):null);
+  const marks=new Map();
+  for(let i=0;i<words.length;i++){
+    const w=words[i],model=fits[i];
+    if(!model||model.fit<-.30)continue;
+    const mark=accentCheck(w,model);
+    if(!mark?.clear)continue;
+    // Adjacent words can share a vowel at the boundary. Never attribute
+    // stress to one word if the same frames also support its neighbour.
+    const candidate=model.vs[model.chosen];
+    const overlaps=other=>{
+      const shared=Math.min(candidate.to,other.to)-Math.max(candidate.from,other.from);
+      return shared>=3&&shared>=.45*Math.min(candidate.duration,other.duration);
+    };
+    const uncertain=[fits[i-1],fits[i+1]].some(adj=>adj&&adj.fit>-.10&&adj.vs.some(overlaps));
+    if(!uncertain)marks.set(w,mark);
+  }
+  return marks;
+}
+
+function accentCheck(w,result){
   if(!w.link||w.accent<0||w.syllables.length<2||w.link.q<.64||w.link.p<.22)return null;
-  const result=fitWord(w,P,length);
-  if(!result||result.fit<-.30)return null;
   const {vs,chosen,fit,from,to}=result;
   const actual=vs[chosen],wanted=vs[w.accent];
   const enough=actual.reliable>.18&&actual.duration>=4&&wanted.reliable>.13&&wanted.duration>=2;
   const gap=actual.score-wanted.score;
-  const ambiguous=vs.some((v,j)=>j!==chosen&&v.score>actual.score-.46);
-  // Only suggest a different stress when alignment, both vowel posteriors,
-  // the margin over competing syllables and relative duration all support it.
-  const flag=chosen!==w.accent&&enough&&fit>.22&&w.link.p>.37&&
-    actual.reliable>.30&&wanted.reliable>.243&&actual.duration>=.92*wanted.duration&&
-    actual.strength>1.1&&wanted.strength<-.55&&gap>3.6&&
-    vs.every((v,j)=>j===chosen||actual.score-v.score>1);
+  const margin=actual.score-Math.max(...vs.filter((v,i)=>i!==chosen).map(v=>v.score));
+  const ambiguous=margin<.46;
+  // Require evidence from each vowel and a clear lead over every alternative.
+  // Duration is already included in score. Discount part of it: lengthening
+  // a final vowel, on its own, is not a reliable sign of misplaced stress.
+  const ratio=(actual.duration+2)/(wanted.duration+2);
+  const confidence=.8*margin+.4*(actual.strength-wanted.strength)+
+    1.5*actual.phone+.5*Math.min(actual.phone,wanted.phone)-.4*Math.log(ratio);
+  const flag=chosen!==w.accent&&enough&&fit>.22&&w.link.p>.32&&
+    actual.reliable>.26&&wanted.reliable>.22&&ratio>.72&&
+    actual.strength>0&&wanted.strength<0&&gap>2.5&&margin>1.25&&confidence>5.7;
   const clear=enough&&fit>-.1&&(flag||chosen===w.accent&&!ambiguous&&actual.strength>.2);
   return {clear,flag,word:w.raw,want:w.accent,heard:chosen,from:from/100,to:to/100,i:w.i};
 }
@@ -248,7 +272,6 @@ function accentCheck(w,P,length){
 export function judge(items,run,whole){
   if(!run||!run.tokens.length)return {noMatch:true};
   const {tokens,phonemes,length}=run;
-  const P=posteriors(phonemes);
   const heard=recognised(tokens,length);
   if(!heard.length)return {noMatch:true};
   const aligned=sequence(items,heard);
@@ -256,8 +279,13 @@ export function judge(items,run,whole){
   const support=line=>line.coverage>=.58&&line.confidence>.28;
   const matched=lines.filter(support);
   const evidence=sum(matched,l=>sum(l.words,w=>w.link?w.key.length*w.link.q:0));
-  if(!matched.length||whole&&evidence<Math.min(25,sum(lines,l=>l.words.length)*.4)||
-    !whole&&(evidence<3||evidence<.20*sum(heard,h=>h.key.length)))return {noMatch:true};
+  // Shared phrases alone are insufficient to accept a different lesson.
+  // Scale by the speech actually heard so short takes and restarts still work.
+  const heardSize=sum(heard,h=>h.key.length);
+  const minimum=whole?Math.max(.24*heardSize,Math.min(25,sum(lines,l=>l.words.length)*.4)):Math.max(3,.20*heardSize);
+  if(!matched.length||evidence<minimum)return {noMatch:true};
+  const P=posteriors(phonemes);
+  const scored=scoreAccents(lines,P,length);
   const output=lines.map((line,i)=>{
     const {words,coverage,start,end,item}=line;
     const close=support(line);
@@ -275,7 +303,7 @@ export function judge(items,run,whole){
       missed=limited&&aroundGap<Math.ceil(lines.length*.65);
     }
     const kind=missed?"missing":close&&coverage>=.70?"heard":"unclear";
-    const marks=close?words.map(w=>accentCheck(w,P,length)).filter(Boolean):[];
+    const marks=close?words.map(w=>scored.get(w)).filter(Boolean):[];
     const cutStart=Number.isFinite(start)&&!missed?Math.max(0,(start-18)/100):null;
     const cutEnd=Number.isFinite(end)&&!missed?Math.min(length/100,(end+14)/100):null;
     return {id:item.id,kind,start:cutStart,end:cutEnd,
