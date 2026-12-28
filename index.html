@@ -262,6 +262,59 @@ progress::-webkit-progress-value {background:var(--p)}
 .word-segment.seg-e,.word-segment.seg-f{--segment-line:var(--e)}
 .card .w .word-segment.seg-r::after{border-bottom-width:2px;opacity:.97}
 .card .w .word-segment.seg-e::after,.card .w .word-segment.seg-f::after{border-bottom-style:dashed;opacity:.62}
+
+/* Numbers: the dictionary's comparison list and the full entry share one data set. */
+.num-tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; padding:4px; border-radius:14px; background:var(--card); }
+.num-tabs button { font:inherit; color:var(--muted); background:transparent; border:0; padding:9px 0; border-radius:10px; cursor:pointer; }
+.num-tabs [aria-pressed="true"] { color:var(--ink); background:#523046; font-weight:650; }
+.num-tools { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:6px; color:var(--muted); font-size:13px; margin:12px 0; }
+.num-tools select { color:var(--p); background:var(--card); font:inherit; border:1px solid var(--line); border-radius:8px; padding:6px; }
+.num-list { border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.num-grid { display:grid; grid-template-columns:2.5em repeat(2,minmax(0,1fr)) 1em; align-items:center; column-gap:10px; padding:12px 16px; }
+.num-heading { color:var(--muted); background:var(--card); font-size:13px; }
+.num-grid > :first-child { font-variant-numeric:tabular-nums; text-align:center; }
+.num-line { border-top:1px solid var(--line); }
+.num-line > summary { list-style:none; cursor:pointer; line-height:1.55; }
+.num-line > summary::-webkit-details-marker { display:none; }
+.num-line > summary::after { content:""; width:7px; height:7px; border:solid var(--muted); border-width:0 1.5px 1.5px 0; transform:rotate(45deg); }
+.num-line[open] > summary::after { transform:rotate(225deg); }
+.num-line[open] > summary, .num-line > summary:hover { background:#2e202b; }
+.num-line > summary:focus-visible { outline:2px solid var(--p); outline-offset:-3px; }
+.num-grid b { color:var(--muted); font-size:14px; }
+.num-grid [lang="ru"] { display:block; overflow-wrap:anywhere; }
+.num-grid [lang="ru"] + [lang="ru"] { margin-top:3px; }
+.num-grid .num-alt, .num-grid .num-alt .word-stress { color:var(--p); }
+.num-grid .word-stress { color:inherit; }
+.num-open { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr)); gap:10px; padding:10px; }
+.num-open .card { min-width:0; margin:0; }
+.num-open .card .w, .num-card .w { overflow-wrap:anywhere; min-width:0; max-width:100%; }
+.num-card span.w { cursor:text; }
+.num-card .meta:not(:has(.row)) { display:none; }
+.num-panel summary { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 15px; }
+.num-panel summary .num-action { font-size:13px; font-weight:500; margin-left:auto; }
+.num-panel summary::-webkit-details-marker { display:none; }
+.num-panel summary .num-gen { display:flex; flex-wrap:wrap; gap:2px 12px; font-weight:500; }
+.num-panel[open] summary .num-gen, .num-panel[open] .num-short, .num-panel:not([open]) .num-full { display:none; }
+.num-panel table { table-layout:fixed; }
+.num-panel th { width:5.1rem; font-weight:500; color:var(--muted); }
+.num-panel tr:nth-child(2) { background:#39232e; }
+.num-panel tr:nth-child(2) th { color:var(--p); }
+.num-panel .num-hit { background:#513044; }
+.num-forms { display:flex; flex-wrap:wrap; gap:4px 16px; }
+.num-forms > span { min-width:0; overflow-wrap:anywhere; }
+.num-forms small, .num-gen small { color:var(--muted); font-size:12px; margin-right:5px; }
+.num-forms mark { background:#6b3847; color:inherit; border-radius:4px; }
+.num-example { display:flex; flex-wrap:wrap; gap:3px 12px; align-items:baseline; }
+.num-example small { color:var(--muted); }
+@media (max-width:560px) {
+  .num-grid { padding:11px 7px; column-gap:6px; grid-template-columns:1.55rem repeat(2,minmax(0,1fr)) .75rem; }
+  .num-line > summary { font-size:clamp(13px,3.85vw,16px); }
+  .num-tabs button { font-size:14px; }
+  .num-open { padding:5px; }
+  .num-open .card { padding:12px 10px; }
+  .num-panel th { width:4.7rem; }
+  .num-panel .num-forms { flex-direction:column; }
+}
 </style>
 <meta name="theme-color" content="#100c11">
 <link rel="manifest" href="dictionary.webmanifest">
@@ -281,7 +334,7 @@ progress::-webkit-progress-value {background:var(--p)}
   </div>
   <div class="wrap searchbar">
     <input id="q" type="search" autocomplete="off"
-           placeholder="搜单词、词根、词缀或中文意思…（按 / 快速聚焦）">
+           placeholder="搜单词、变格、数字、词根或中文…（按 / 聚焦）">
     <button id="clear" class="ghost" hidden>清空</button>
   </div>
   <p id="audio-status" class="wrap" role="status"></p>
@@ -341,7 +394,7 @@ var MemorySchedule=(()=>{var V=Object.defineProperty;var st=Object.getOwnPropert
 </script>
 <script>
 window.DICT = {
-  "generated": "2026-12-24",
+  "generated": "2026-12-28",
   "units": [
     {
       "id": "13",
@@ -25122,7 +25175,7 @@ window.DICT = {
           "пять 五"
         ],
         "usage": [
-          "пя́тая гла́ва 第五章",
+          "пя́тая глава́ 第五章",
           "на пя́том ку́рсе 大五"
         ]
       }
@@ -34391,18 +34444,21 @@ window.DICT = {
 </script>
 <script src="word-audio/index-v2.js"></script>
 <script src="word-structure.js"></script>
+<script src="numerals.js"></script>
 <script>
 /* 俄语构词词典 —— 前端逻辑（无依赖，file:// 直接可用） */
 (function () {
   const D = window.DICT || { words: [], morphemes: [], units: [], stats: {}, generated: "" };
 
   window.WORD_STRUCTURE?.activate(D);
+  const numbers = window.RU_NUMERALS?.install(D);
 
   const TYPE = {
     p: "前缀", r: "词根", s: "后缀", f: "构形后缀", e: "词尾", post: "尾缀", i: "连接元音", whole: "整体词素"
   };
 
-  const state = { q: "", unit: "all", view: "dict", morph: null, depth: 0, target: null };
+  const state = { q: "", unit: "all", view: "dict", morph: null, depth: 0, target: null,
+    numberKind: "both", numberCase: 1 };
   const prepositionExamples = { "к": "к ма́ме", "с": "с ма́мой", "в": "в о́фис" };
   const wordKeys = new Map(D.words.map((word, index) => [word, String(index)]));
   const player = document.createElement("audio");
@@ -34421,7 +34477,7 @@ window.DICT = {
     String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   const verbBySpelling = new Map(D.words.filter(w=>w.conjugation).map(w=>[norm(w.w),w]));
-  const hasWordAudio = w => !w.addedAspect || Boolean(window.WORD_AUDIO?.[Number(wordKeys.get(w))]);
+  const hasWordAudio = w => !(w.addedAspect || w.numeral) || Boolean(window.WORD_AUDIO?.[Number(wordKeys.get(w))]);
   function aspectLink(lemma, target, label="", note="") {
     const w = verbBySpelling.get(norm(target || lemma));
     const name = showStress(lemma);
@@ -34471,7 +34527,7 @@ window.DICT = {
     return out;
   }
 
-  function match(w) {
+  function match(w, hit) {
     if (state.target !== null) return wordKeys.get(w) === state.target;
     if (state.unit !== "all" && !(w.units || [w.unit]).includes(state.unit)) return false;
     if (state.morph) {
@@ -34479,6 +34535,7 @@ window.DICT = {
       return (w.parts || []).some((part) => part.k === kind && norm(part.t) === norm(form));
     }
     if (!state.q) return true;
+    if (w.numeral) return hit.words.has(w);
     const q = state.q;
     const pastText = [...(w.conjugation?.past || []), w.conjugation?.relatedPast?.lemma || "", ...(w.conjugation?.relatedPast?.forms || [])].join(" ");
     const hay = [w.w, w.cn, w.aspect, w.aspectLinks?.map(a=>a.lemma+" "+(a.note||"")).join(" "), w.grammar, w.note, w.verbUsage?.pattern, pastText, pastText.replace(/ё/g, "е"), w.pronounDeclension?.columns?.flatMap(c=>c.forms).filter(Boolean).join(" "),
@@ -34489,13 +34546,26 @@ window.DICT = {
 
   /* ---------- 词典视图 ---------- */
   function renderDict() {
-    const list = D.words.filter(match);
+    const hit = numbers?.lookup(state.q);
     const box = $("#dict");
+    if (state.unit === numbers?.unit) {
+      renderNumbers(box, [...hit.words], hit);
+      return;
+    }
+    const list = D.words.filter(w => match(w, hit));
+    if (hit?.prefer && hit.words.size) {
+      const rank = w => w.numeral ? (w.numeral.n * 2 + Number(w.numeral.kind === "ordinal")) : Number.MAX_SAFE_INTEGER;
+      list.sort((a, b) => rank(a) - rank(b));
+    }
     if (!list.length) {
       box.innerHTML = `<div class="empty">没有找到「${esc(state.q)}」。<br>试试词根（如 пис）、前缀（如 раз-）或中文（如 帮助）。</div>`;
       return;
     }
-    box.innerHTML = list.map(card).join("");
+    box.innerHTML = list.map(w => card(w, !!state.q && hit?.words.size <= 2, hit)).join("");
+    bindCards(box);
+  }
+
+  function bindCards(box) {
     box.querySelectorAll("[data-save-word]").forEach(btn=>{
       btn.onclick=()=>{
         const key=deck[Number(btn.dataset.saveWord)].key;
@@ -34534,6 +34604,9 @@ window.DICT = {
     state.depth += 1;
     const url = new URL(location.href);
     url.searchParams.set("q", button.dataset.q);
+    url.searchParams.delete("unit");
+    url.searchParams.delete("kind");
+    url.searchParams.delete("case");
     if (state.target !== null) url.searchParams.set("word", state.target); else url.searchParams.delete("word");
     url.hash = "view=dict";
     history.pushState({ ...state, dictionary: true, query: button.dataset.q }, "", url);
@@ -34765,7 +34838,109 @@ window.DICT = {
     </details>`;
   }
 
-  function card(w) {
+  // Compact lookup groups equal forms, e.g. masc./neut. genitive.
+  function numberForms(columns, i, searchForm = "") {
+    const groups = new Map();
+    for (const {label, forms} of columns) {
+      const values = [forms[i]].flat();
+      const key = values.join("|");
+      if (!groups.has(key)) groups.set(key, {values, labels:[]});
+      if (label) groups.get(key).labels.push(label.replaceAll("性", "").replace(" / ", "·"));
+    }
+    return [...groups.values()].map(({values, labels}) => {
+      const gender = groups.size === 1 ? "" : `<small>${labels.join("·")}</small>`;
+      const variants = values.map((s, k) => {
+        const tag = i === 3 && values.length > 1 ? `<small>${k ? "动物" : "非动物"}</small>` : "";
+        const ru = `<span lang="ru">${showStress(s)}</span>`;
+        return tag + (numbers.fold(s) === searchForm ? `<mark>${ru}</mark>` : ru);
+      }).join(" / ");
+      return `<span>${gender}${variants}</span>`;
+    }).join("");
+  }
+
+  function numberPanel(data, open = false, hit = {}) {
+    if (!data) return "";
+    const rows = CASE_LABELS.map((label, i) =>
+      `<tr${i === hit.caseIndex ? ' class="num-hit"' : ""}><th scope="row">${label}</th>
+        <td><div class="num-forms">${numberForms(data.columns, i, hit.form)}</div></td></tr>`
+    ).join("");
+    const examples = data.examples.map(([ru, cn]) =>
+      `<div class="num-example"><span lang="ru">${showStress(ru)}</span><small>${esc(cn)}</small></div>`
+    ).join("");
+    return `<details class="declension-panel num-panel"${open ? " open" : ""}>
+      <summary>
+        <span class="num-short">第二格</span><span class="num-gen">${numberForms(data.columns, 1)}</span>
+        <span class="num-full">六格变格表</span>
+        <span class="num-action"><span class="num-short">展开六格 ＋</span><span class="num-full">收起 −</span></span>
+      </summary>
+      <div class="declension-table"><table aria-label="${data.label}六格变格表"><tbody>${rows}</tbody></table></div>
+      <p class="declension-source">${esc(data.tip)}</p><div class="usage-example">${examples}</div>
+    </details>`;
+  }
+
+  function renderNumbers(box, list, hit) {
+    const kind = state.numberKind;
+    const selected = hit.caseIndex > 0 ? hit.caseIndex : state.numberCase;
+    const caseTitle = ["第一格","第二格","第三格","第四格","第五格","第六格"];
+    const pairs = new Map();
+    for (const w of list) {
+      const data = w.numeral;
+      if (kind !== "both" && kind !== data.kind) continue;
+      if (!pairs.has(data.n)) pairs.set(data.n, {});
+      pairs.get(data.n)[data.kind] = w;
+    }
+    const cell = (word, index) => {
+      const value = word.numeral.columns[0].forms[index];
+      const form = Array.isArray(value) ? value.join(" / ") : value;
+      return `<span lang="ru"${index ? ' class="num-alt"' : ""}>${showStress(form)}</span>`;
+    };
+    const rows = [...pairs].map(([n, pair]) => {
+      const cells = kind === "both" ? Object.keys(numbers.kinds).map(k =>
+        `<span>${pair[k] ? cell(pair[k], 0) + cell(pair[k], selected) : "—"}</span>`).join("")
+        : cell(pair[kind], 0) + cell(pair[kind], selected);
+      return `<details class="num-line" data-number="${n}"${pairs.size === 1 ? " open" : ""}>
+        <summary class="num-grid"><b>${n}</b>${cells}</summary><div class="num-open"></div></details>`;
+    }).join("");
+    const titles = kind === "both" ? Object.values(numbers.kinds) : [caseTitle[0], caseTitle[selected]];
+    box.innerHTML = `<div class="num-tabs" role="group" aria-label="数词分类">
+        ${Object.entries({both:"两类对照",...numbers.kinds}).map(([key, label]) =>
+          `<button type="button" data-num-kind="${key}" aria-pressed="${key === kind}">${label}</button>`).join("")}
+      </div>
+      <div class="num-tools">
+        <label>第一格 → <select id="num-case" aria-label="选择与第一格对照的格"${hit.caseIndex > 0 ? " disabled" : ""}>
+          ${CASE_LABELS.map((c,i) => i ? `<option value="${i}"${selected === i ? " selected" : ""}>${caseTitle[i]} · ${c.slice(2)}</option>` : "").join("")}
+        </select></label>
+        <span>点数字看六格 · 简表优先列阳性${selected === 3 ? " · 斜线前为非动物，后为动物" : ""}</span>
+      </div>
+      ${rows ? `<div class="num-list"><div class="num-grid num-heading"><span>数</span><span>${titles[0]}</span><span>${titles[1]}</span></div>${rows}</div>` :
+        `<div class="empty">当前分类没有匹配的数词。<br>试试“两类对照”，或搜 23、第二十三、двадцати трёх。</div>`}`;
+    box.querySelectorAll("[data-num-kind]").forEach(button => button.onclick = () => {
+      state.numberKind = button.dataset.numKind;
+      rememberFilters();
+      renderDict();
+      box.querySelector(`[data-num-kind="${state.numberKind}"]`).focus({preventScroll:true});
+    });
+    $("#num-case").onchange = e => {
+      state.numberCase = Number(e.target.value);
+      rememberFilters();
+      renderDict();
+      $("#num-case").focus({preventScroll:true});
+    };
+    // Build a six-case card only when the student unfolds its number.
+    box.querySelectorAll(".num-line").forEach(row => {
+      const target = row.querySelector(".num-open");
+      const show = () => {
+        if (!row.open || target.firstElementChild) return;
+        target.innerHTML = Object.values(pairs.get(Number(row.dataset.number))).map(w => card(w, true, hit)).join("");
+        bindCards(target);
+      };
+      row.addEventListener("toggle", show);
+      show();
+    });
+  }
+
+
+  function card(w, open = false, hit) {
     const rel = relatedOf(w);
     const relRow = (label, items) => items.length
       ? `<div class="row"><span class="lab">${label}</span><span class="entries">${items
@@ -34785,7 +34960,7 @@ window.DICT = {
     const breakdown = window.WORD_STRUCTURE?.description(w) || "";
     const spelling = window.WORD_STRUCTURE?.inline(w, esc, showStress) || `<span lang="ru">${showStress(lemma)}</span>`;
     const key = wordKeys.get(w);
-    return `<article class="card" data-word-key="${key}">
+    return `<article class="card${w.numeral ? " num-card" : ""}" data-word-key="${key}">
       <div class="head">
         ${hasWordAudio(w) ? `<button type="button" class="w" data-audio="${key}" data-lemma="${esc(norm(lemma))}" title="播放俄语发音" aria-label="播放发音：${esc(lemma)}"${breakdown ? ` aria-description="${esc(breakdown)}"` : ""}>
           ${spelling}
@@ -34793,11 +34968,12 @@ window.DICT = {
             <path d="M4 9v6h4l5 4V5L8 9H4Zm12 0a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>` : `<span class="w" lang="ru">${spelling}</span><span class="pos" title="该新增词条暂未配录音">发音待补</span>`}
-        <span class="pos">${esc(w.pos || "")}</span>
-        <span class="cn">${esc(w.cn || "")}</span>
+        <span class="pos">${esc(w.numeral?.label || w.pos || "")}</span>
+        <span class="cn">${w.numeral ? w.numeral.n + " · " : ""}${esc(w.cn || "")}</span>
         <button class="rel" data-save-word="${key}">${stars.has(deck[Number(key)].key)?"★ 已收藏":"☆ 收藏"}</button>
-        ${(w.units || [w.unit]).filter(Boolean).map((unit) => `<span class="pos unit-label">${esc(unitLabel(unit))}</span>`).join("")}
+        ${(w.units || [w.unit]).filter(unit => unit && unit !== numbers?.unit).map((unit) => `<span class="pos unit-label">${esc(unitLabel(unit))}</span>`).join("")}
       </div>
+      ${numberPanel(w.numeral, open, hit)}
       ${usagePanel(w.verbUsage)}
       ${conjugationPanel(w.conjugation)}
       ${w.pronounDeclension ? pronounPanel(w.pronounDeclension) : declensionPanel(w.declension)}
@@ -34806,7 +34982,7 @@ window.DICT = {
         ${relRow("同前缀", rel.p)}
         ${relRow("同后缀", rel.s)}
         ${aspectRow(w)}
-        ${relRow("变格", w.ext?.forms || [])}
+        ${w.numeral ? "" : relRow("变格", w.ext?.forms || [])}
         ${relRow("用法", w.ext?.usage || [])}
         ${w.grammar ? `<div class="row"><span class="lab">提示</span><span class="study-tip">${esc(w.grammar)}</span></div>` : ""}
         ${w.note && !String(w.note).startsWith("拆分待补：") && !(w.parts || []).some((p) => p.k === "whole") ? `<div class="note">${esc(w.note)}</div>` : ""}
@@ -34861,6 +35037,23 @@ window.DICT = {
     $("#generated").textContent = "数据更新：" + (D.generated || "—");
   }
 
+  function rememberFilters() {
+    const url = new URL(location.href);
+    if (state.unit === numbers?.unit) {
+      url.searchParams.set("unit", state.unit);
+      if (state.numberKind !== "both") url.searchParams.set("kind", state.numberKind);
+      else url.searchParams.delete("kind");
+      if (state.numberCase !== 1) url.searchParams.set("case", state.numberCase + 1);
+      else url.searchParams.delete("case");
+    } else {
+      for (const key of ["unit", "kind", "case"]) url.searchParams.delete(key);
+    }
+    const query = $("#q").value;
+    if (query) url.searchParams.set("q",query); else url.searchParams.delete("q");
+    url.hash = "view=dict";
+    history.replaceState({...state, dictionary:true, query}, "", url);
+  }
+
   function renderFilters() {
     const label = (u) => /^\d+$/.test(u.id) ? `第 ${u.id} 课` : u.title.replace("词汇总表 · ", "");
     const chips = [`<button class="chip active" data-unit="all">全部（${D.words.length}）</button>`]
@@ -34869,7 +35062,9 @@ window.DICT = {
     $("#filters").querySelectorAll(".chip").forEach((c) => {
       c.addEventListener("click", () => {
         state.unit = c.dataset.unit;
+        state.morph = null;
         clearExactTarget();
+        rememberFilters();
         syncFilters();
         renderDict();
       });
@@ -34879,6 +35074,7 @@ window.DICT = {
   function syncFilters() {
     $("#filters").querySelectorAll(".chip").forEach((chip) => {
       chip.classList.toggle("active", chip.dataset.unit === state.unit);
+      chip.setAttribute("aria-pressed", String(chip.dataset.unit === state.unit));
     });
   }
 
@@ -34926,7 +35122,8 @@ window.DICT = {
   let previous;
   let group = "all";
   let mode = "普通背词";
-  const modes = ["普通背词","中文回想","听音辨词","拼写","重音","名词变格","代词变格","动词变位","动词过去式","支配格","词根联想","例句填空"];
+  const modes = ["普通背词","中文回想","听音辨词","拼写","重音","名词变格","代词变格",
+    ...(numbers ? ["数词第二格","数词变格"] : []),"动词变位","动词过去式","支配格","词根联想","例句填空"];
   const difficult = key => review.get(key)?.misses >= 3;
   function pool() {
     return deck.filter(({key,word}) => {
@@ -34937,6 +35134,8 @@ window.DICT = {
         case "听音辨词": return hasWordAudio(word);
         case "名词变格": return !word.pronounDeclension && !!word.declension?.singular?.some(Boolean);
         case "代词变格": return !!word.pronounDeclension?.columns?.length;
+        case "数词第二格":
+        case "数词变格": return !!word.numeral;
         case "动词变位": return !!word.conjugation;
         case "动词过去式": return !!word.conjugation?.past?.every(Boolean);
         case "支配格": return !!word.verbUsage?.pattern;
@@ -34972,6 +35171,19 @@ window.DICT = {
       case "动词变位": {
         const i = pick([0,1,2,3,4,5]);
         return [lemma+" · "+PERSON_LABELS[i],word.conjugation.forms[i]];
+      }
+      case "数词第二格":
+      case "数词变格": {
+        const col = pick(word.numeral.columns);
+        const i = mode === "数词第二格" ? 1 : pick([0,1,2,3,4,5]);
+        let answer = col.forms[i], animate = "";
+        if (i === 3 && Array.isArray(answer)) {
+          const index = pick([0, 1]);
+          answer = answer[index];
+          animate = index ? "动物" : "非动物";
+        }
+        const question = [lemma, col.label, CASE_LABELS[i], animate].filter(Boolean).join(" · ");
+        return [question, [answer].flat().join(" / ")];
       }
       case "代词变格": {
         const choices = word.pronounDeclension.columns.flatMap(c=>c.forms.map((answer,i)=>[lemma+" · "+c.label+" · "+CASE_LABELS[i],answer])).filter(p=>p[1]);
@@ -35216,7 +35428,8 @@ window.DICT = {
     $("#study [data-undo]").disabled=false;
     const details = $("#study-details");
     const notes = [word.grammar, ...(word.ext?.usage || [])].filter(Boolean);
-    details.innerHTML = `<p><strong>${esc(word.cn || "")}</strong>　${esc(word.pos || "")}</p>
+    details.innerHTML = `<p><strong>${esc(word.cn || "")}</strong>　${esc(word.numeral?.label || word.pos || "")}</p>
+      ${numberPanel(word.numeral, true)}
       ${usagePanel(word.verbUsage)}${word.pronounDeclension ? pronounPanel(word.pronounDeclension) : declensionPanel(word.declension)}${conjugationPanel(word.conjugation)}${aspectRow(word)}
       ${notes.map(note => `<p>${esc(note)}</p>`).join("")}`;
     details.querySelectorAll("details").forEach(table => { table.open = true; });
@@ -35315,6 +35528,7 @@ window.DICT = {
     state.morph = null;
     clearExactTarget();
     $("#clear").hidden = !state.q;
+    if (state.view === "dict" && state.unit === numbers?.unit) rememberFilters();
     if (state.view === "dict") renderDict();
     else renderMorph();
   });
@@ -35323,6 +35537,7 @@ window.DICT = {
     state.q = "";
     state.morph = null;
     clearExactTarget();
+    if (state.view === "dict" && state.unit === numbers?.unit) rememberFilters();
     if (state.view === "dict") renderDict();
     else renderMorph();
   });
@@ -35339,6 +35554,8 @@ window.DICT = {
     const saved = history.state;
     if (saved?.dictionary) {
       Object.assign(state, { q: saved.q, unit: saved.unit, view: saved.view, morph: saved.morph, depth: saved.depth, target: saved.target ?? null });
+      state.numberKind = saved.numberKind || "both";
+      state.numberCase = saved.numberCase || 1;
       updateSearch(saved.query);
       syncFilters();
       switchView(state.view, false);
@@ -35358,14 +35575,18 @@ window.DICT = {
       window.scrollTo(0, saved.scroll || 0);
       return;
     }
-    const query = new URLSearchParams(location.search).get("q") || "";
+    const params = new URLSearchParams(location.search);
+    const query = params.get("q") || "";
+    const numberView = numbers && params.get("unit") === numbers.unit;
     const route = location.hash.slice(6);
-    state.view = ["home","profile","study","morph","dict"].includes(route) ? route : query ? "dict" : "home";
+    state.view = ["home","profile","study","morph","dict"].includes(route) ? route : query || numberView ? "dict" : "home";
     state.q = norm(query);
     const direct = new URLSearchParams(location.search).get("word");
     const exact = direct !== null && /^\d+$/.test(direct) ? D.words[Number(direct)] : null;
     state.target = exact && norm(exact.w) === state.q ? direct : null;
-    state.unit = "all";
+    state.unit = numberView && !state.target ? numbers.unit : "all";
+    state.numberKind = ["cardinal","ordinal"].includes(params.get("kind")) ? params.get("kind") : "both";
+    state.numberCase = /^[2-6]$/.test(params.get("case")) ? Number(params.get("case")) - 1 : 1;
     state.morph = null;
     state.depth = 0;
     updateSearch(query);
