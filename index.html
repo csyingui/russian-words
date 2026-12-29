@@ -34463,8 +34463,12 @@ window.DICT = {
   const wordKeys = new Map(D.words.map((word, index) => [word, String(index)]));
   const player = document.createElement("audio");
   player.hidden = true;
-  player.preload = "none";
-  player.crossOrigin = "anonymous";
+  player.preload = "metadata";
+  player.playsInline = true;
+  player.setAttribute("playsinline", "");
+  // iOS native media playback uses the same audible session as lesson narration.
+  const nativeWordAudio = /iPad|iPhone|iPod/i.test(navigator.userAgent || "") ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   document.body.append(player);
   let playback = null;
   let audioTimer;
@@ -34624,10 +34628,12 @@ window.DICT = {
   function fadeOut(selection) {
     const {source, gain} = selection;
     if (!source) return;
-    const now = source.context.currentTime;
-    gain.gain.cancelScheduledValues(now);
-    gain.gain.setTargetAtTime(0, now, 0.004);
-    source.stop(now + 0.025);
+    try {
+      const now = source.context.currentTime;
+      gain.gain.cancelScheduledValues(now);
+      gain.gain.setTargetAtTime(0, now, 0.004);
+      source.stop(now + 0.025);
+    } catch { /* An interrupted or already ended source must not block the next tap. */ }
   }
 
   async function playBuffered(selection, pack) {
@@ -34674,8 +34680,13 @@ window.DICT = {
 
   function playNative(selection, pack) {
     if (playback !== selection) return;
+    player.muted = false;
     player.src = `word-audio/${pack}.mp3#t=${selection.start},${selection.end.toFixed(6)}`;
-    player.play().catch(error => showAudioError(selection, error));
+    // Call play synchronously during the user tap; an async Web Audio fallback can lose permission on iOS.
+    try {
+      const promise = player.play();
+      if (promise) promise.catch(error => showAudioError(selection, error));
+    } catch (error) { showAudioError(selection, error); }
   }
 
   function stopWord() {
@@ -34741,7 +34752,11 @@ window.DICT = {
     // Leave the last part of the silent guard outside the playable fragment.
     const selection = { button, start: offset, end: offset + duration - 0.05 };
     playback = selection;
-    if (navigator.audioSession) navigator.audioSession.type = "playback";
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch { /* Unsupported session API must not prevent playback. */ }
+    if (nativeWordAudio) {
+      playNative(selection, pack);
+      return;
+    }
     const AudioEngine = window.AudioContext || window.webkitAudioContext;
     if (!AudioEngine || (!audioContext && !navigator.userActivation?.hasBeenActive && navigator.userActivation)) {
       playNative(selection, pack);

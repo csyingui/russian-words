@@ -3,7 +3,7 @@
 importScripts("media-range.js");
 
 const scope = self.registration.scope;
-const cacheName = "grammar-review-v2-" + scope;
+const cacheName = "grammar-review-v3-audio-" + scope;
 const assetPaths = new Set(["", "index.html", "app.js", "style.css", "icon-192.png", "icon-512.png", "manifest.webmanifest"]);
 const supplementalPaths = new Set(["word-roots.html", "word-roots-license.txt", "manual-dative-chart.png", "ebook-cyrillic.woff2"]);
 
